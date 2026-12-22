@@ -3,678 +3,687 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071b18">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06130f">
+<meta name="description" content="GX.Sammim Prayer Time - নামাজ, সেহরি, ইফতার ও কিবলা">
 <title>GX.Sammim | Prayer Time</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --bg:#071b18;
-  --card:#102a25;
-  --inner:#17372f;
-  --green:#20c997;
-  --gold:#f3c969;
-  --white:#f5fff9;
-  --muted:#a9c5b9;
-  --red:#ff8585;
+ --bg:#06130f;
+ --panel:#0d2119;
+ --panel2:#122b20;
+ --green:#16b879;
+ --gold:#e8c477;
+ --text:#f4f7f2;
+ --muted:#a2b3a8;
+ --line:rgba(232,196,119,.22);
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,"Noto Sans Bengali",sans-serif;
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(ellipse at top,#173b2b,var(--bg) 60%);
+ color:var(--text);
+ font-family:"Noto Serif Bengali",serif;
 }
-header{
-  padding:22px 15px;
-  text-align:center;
-  background:linear-gradient(135deg,#0b2922,#164b3b);
-  border-bottom:1px solid #285b4b;
-}
-.brand{font-size:22px;font-weight:bold}
-.brand span{color:var(--gold)}
-header p{color:var(--muted);font-size:13px;margin-bottom:0}
-main{max-width:850px;margin:auto;padding:15px}
-.card{
-  background:var(--card);
-  border:1px solid #24483d;
-  border-radius:16px;
-  padding:16px;
-  margin-bottom:15px;
-}
-.section-title{font-size:17px;font-weight:bold;margin:0 0 14px}
-select,button{
-  width:100%;
-  padding:13px;
-  border-radius:10px;
-  border:1px solid #376354;
-  background:var(--inner);
-  color:white;
-  font-size:15px;
-}
+button,select{font:inherit}
 button{cursor:pointer}
-button:disabled{opacity:.6;cursor:wait}
-.refresh{background:#167b5c;border:0;font-weight:bold}
+.app{width:min(100%,700px);margin:auto;padding:14px 12px 35px}
+.header{text-align:center;padding:10px 0 17px}
+.mosque{font-size:48px}
+.brand{font-size:20px;font-weight:800;color:var(--gold)}
+.subtitle{font-size:11px;color:var(--muted);margin-top:4px}
+.line{height:2px;width:130px;background:var(--gold);margin:9px auto}
+.card{
+ background:linear-gradient(145deg,#142c20,#0a1b14);
+ border:1px solid var(--line);
+ border-radius:15px;
+ padding:14px;
+ margin-bottom:12px;
+ box-shadow:0 8px 25px #0005;
+}
+.controls{display:flex;gap:8px;margin-bottom:12px}
+select{
+ flex:1;min-width:0;
+ background:#10271c;color:white;
+ border:1px solid var(--green);
+ border-radius:10px;padding:10px;
+}
+button{
+ border:1px solid var(--green);
+ background:#123b29;color:white;
+ border-radius:10px;padding:9px 12px;
+}
+.primary{background:var(--green);color:#06130f;font-weight:bold}
+.clock-card{text-align:center}
 .clock{
-  text-align:center;
-  font-size:34px;
-  font-weight:bold;
-  color:var(--gold);
+ font-size:clamp(34px,10vw,55px);
+ font-weight:800;color:var(--gold);
+ font-variant-numeric:tabular-nums;
 }
-.date,.hijri{text-align:center;margin-top:8px;color:var(--muted)}
-.hijri{color:var(--green)}
-.status{text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
-.error{color:var(--red);white-space:pre-wrap}
-.success{color:var(--green)}
-.countdown{
-  text-align:center;
-  color:var(--gold);
-  font-size:27px;
-  font-weight:bold;
-  margin-top:8px;
+.date{font-size:13px;margin-top:5px}
+.hijri{font-size:12px;color:var(--gold);margin-top:5px}
+.updated{font-size:10px;color:var(--muted);margin-top:7px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.timebox{text-align:center}
+.time-label{font-size:12px;color:var(--muted)}
+.time-value{font-size:clamp(21px,6vw,29px);color:var(--gold);font-weight:bold}
+.note{font-size:10px;color:var(--muted);text-align:center;margin-top:7px}
+.next{text-align:center}
+.next-label{font-size:12px;color:var(--muted)}
+.next-name{font-size:22px;font-weight:bold;color:var(--gold);margin:5px}
+.countdown{font-size:clamp(27px,8vw,38px);font-weight:bold;color:var(--green);font-variant-numeric:tabular-nums}
+.section-title{text-align:center;color:var(--gold);font-size:15px;margin:0 0 10px}
+.prayer-row{
+ display:flex;justify-content:space-between;
+ padding:11px 7px;border-bottom:1px solid #ffffff14;
+ cursor:pointer;font-size:14px;
 }
-.prayer-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
+.prayer-row:last-child{border:0}
+.prayer-row.active{color:var(--gold)}
+.prayer-row .time{font-weight:bold}
+.rakat{
+ display:none;background:#183426;
+ border-radius:8px;padding:10px;margin:4px 0;
+ text-align:center;font-size:12px;color:#e4eadd;
 }
-.prayer{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:14px;
-  gap:8px;
-  background:var(--inner);
-  border-radius:12px;
+.rakat.open{display:block}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.action{padding:12px 7px;background:var(--panel2)}
+.action b{display:block;color:var(--gold);font-size:12px}
+.action span{font-size:10px;color:var(--muted)}
+.banner{
+ display:none;background:#49231e;color:#ffd6cc;
+ border:1px solid #a34d3c;border-radius:9px;
+ padding:10px;font-size:11px;margin-bottom:10px;
 }
-.prayer.active{border:1px solid var(--gold)}
-.prayer strong{color:var(--gold)}
+.banner.show{display:block}
+.modal{
+ display:none;position:fixed;inset:0;z-index:10;
+ background:#000c;padding:15px;
+ align-items:center;justify-content:center;
+}
+.modal.show{display:flex}
+.modal-box{
+ width:min(100%,500px);max-height:85vh;overflow:auto;
+ background:#0d2119;border:1px solid var(--gold);
+ border-radius:15px;padding:15px;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{color:var(--gold);font-size:15px}
+.close{font-size:24px;border:0;background:none}
 .month-row{
-  display:grid;
-  grid-template-columns:1fr 1fr 1fr;
-  gap:5px;
-  padding:11px 3px;
-  border-bottom:1px solid #29483e;
-  font-size:12px;
+ display:grid;grid-template-columns:.7fr 1fr 1fr;
+ gap:4px;text-align:center;padding:8px 2px;
+ border-bottom:1px solid #ffffff14;font-size:11px;
 }
-.month-row.today{color:var(--gold);font-weight:bold}
-.rakat-list{display:flex;flex-direction:column;gap:10px}
-.rakat-card{
-  background:var(--inner);
-  border-radius:12px;
-  overflow:hidden;
-  border:1px solid #29483e;
+.month-row.head{color:var(--gold);font-weight:bold}
+.month-row.today{background:#1b4932;border-radius:6px}
+.info{font-size:11px;color:var(--muted);line-height:1.8}
+.compass{
+ width:170px;height:170px;border:2px solid var(--green);
+ border-radius:50%;margin:18px auto;position:relative;
+ background:radial-gradient(circle,#1a3c2b,#07150e);
 }
-.rakat-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:14px;
-  cursor:pointer;
+.compass:before{content:"উত্তর";position:absolute;top:5px;left:calc(50% - 17px);color:var(--gold);font-size:11px}
+.needle{
+ position:absolute;top:25px;left:calc(50% - 2px);
+ width:4px;height:60px;background:var(--gold);
+ transform-origin:50% 60px;
 }
-.rakat-name{font-weight:bold;font-size:16px}
-.rakat-count{
-  color:var(--gold);
-  font-weight:bold;
-  border:1px solid #557565;
-  border-radius:8px;
-  padding:8px 12px;
-  background:#203e32;
-  white-space:nowrap;
-}
-.rakat-info{
-  display:none;
-  padding:0 14px 14px;
-  border-top:1px solid #315347;
-}
-.rakat-info.show-rakat{display:block}
-.rakat-detail{
-  display:flex;
-  justify-content:space-between;
-  padding:10px 2px;
-  border-bottom:1px solid #315347;
-  font-size:14px;
-}
-.rakat-detail:last-child{border-bottom:0}
-.rakat-detail strong{color:var(--gold)}
-.note{font-size:12px;color:var(--muted);line-height:1.7}
-footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
-@media(max-width:430px){
-  main{padding:10px}
-  .prayer-grid{grid-template-columns:1fr}
-  .clock{font-size:29px}
+.center-dot{position:absolute;top:calc(50% - 5px);left:calc(50% - 5px);width:10px;height:10px;background:white;border-radius:50%}
+.counter{text-align:center;font-size:45px;color:var(--gold);font-weight:bold}
+.counter-buttons{display:flex;justify-content:center;gap:10px}
+.footer{text-align:center;font-size:10px;color:var(--muted);padding:10px}
+@media(max-width:360px){
+ .app{padding:10px 8px}
+ .card{padding:11px}
 }
 </style>
 </head>
 
 <body>
+<main class="app">
 
-<header>
-  <div class="brand">GX.<span>Sammim</span> | Prayer Time</div>
-  <p>নামাজের সময়সূচি ও ইসলামিক তথ্য</p>
+<header class="header">
+ <div class="mosque">🕌</div>
+ <div class="line"></div>
+ <div class="brand">GX.Sammim | Prayer Time</div>
+ <div class="subtitle">নামাজ • সেহরি • ইফতার • কিবলা</div>
 </header>
 
-<main>
+<div class="controls">
+ <select id="city">
+  <option value="Dhaka">ঢাকা</option>
+  <option value="Sylhet">সিলেট</option>
+  <option value="Chittagong">চট্টগ্রাম</option>
+  <option value="Rajshahi">রাজশাহী</option>
+  <option value="Khulna">খুলনা</option>
+ </select>
+ <button class="primary" id="refresh">আপডেট</button>
+</div>
 
-  <!-- শহর নির্বাচন -->
-  <section class="card">
-    <h3 class="section-title">শহর নির্বাচন</h3>
-    <select id="city">
-      <option value="Dhaka">ঢাকা</option>
-      <option value="Sylhet">সিলেট</option>
-      <option value="Chittagong">চট্টগ্রাম</option>
-      <option value="Rajshahi">রাজশাহী</option>
-      <option value="Khulna">খুলনা</option>
-    </select>
-    <div style="height:10px"></div>
-    <button class="refresh" id="refreshBtn">সময় আপডেট করুন</button>
-    <p id="message" class="status" aria-live="polite">তথ্য লোড হচ্ছে...</p>
-  </section>
+<div id="banner" class="banner"></div>
 
-  <!-- ঘড়ি ও তারিখ -->
-  <section class="card">
-    <div class="clock" id="clock">--:--:--</div>
-    <div class="date" id="dateText">তারিখ লোড হচ্ছে</div>
-    <div class="hijri" id="hijriText">হিজরি তারিখ লোড হচ্ছে</div>
-  </section>
+<section class="card clock-card">
+ <div class="clock" id="clock">--:--:--</div>
+ <div class="date" id="date">তারিখ লোড হচ্ছে...</div>
+ <div class="hijri" id="hijri">হিজরি তারিখ লোড হচ্ছে...</div>
+ <div class="updated" id="updated">সময়সূচি লোড হচ্ছে...</div>
+</section>
 
-  <!-- পরবর্তী নামাজ -->
-  <section class="card">
-    <div class="status" id="nextLabel">পরবর্তী নামাজ</div>
-    <div class="status" id="nextName">তথ্য অপেক্ষমাণ</div>
-    <div class="countdown" id="countdown">--:--:--</div>
-  </section>
+<section class="card">
+ <div class="two">
+  <div class="timebox">
+   <div class="time-label">🌅 সেহরি শেষ</div>
+   <div class="time-value" id="sehri">--:--</div>
+  </div>
+  <div class="timebox">
+   <div class="time-label">🌙 ইফতার</div>
+   <div class="time-value" id="iftar">--:--</div>
+  </div>
+ </div>
+ <div class="note">সেহরির সময় ফজরের ৩ মিনিট আগে দেখানো হয়। স্থানীয় কর্তৃপক্ষের সময় যাচাই করুন।</div>
+ <button id="monthlyBtn" style="display:block;margin:12px auto 0">মাসিক সেহরি ও ইফতার</button>
+</section>
 
-  <!-- নামাজের সময় -->
-  <section class="card">
-    <h3 class="section-title">আজকের নামাজের সময়</h3>
-    <div class="prayer-grid" id="prayerGrid">
-      <div class="status">সময় লোড হচ্ছে...</div>
-    </div>
-  </section>
+<section class="card next">
+ <div class="next-label">পরবর্তী নামাজ</div>
+ <div class="next-name" id="nextPrayer">লোড হচ্ছে...</div>
+ <div class="countdown" id="countdown">--:--:--</div>
+ <div class="note" id="nextHint">পরবর্তী নামাজের সময় পর্যন্ত বাকি</div>
+</section>
 
-  <!-- সেহরি ইফতার -->
-  <section class="card">
-    <h3 class="section-title">সেহরি ও ইফতারের সময়</h3>
-    <div class="rakat-detail">
-      <span>সেহরির শেষ সময় (ইমসাক)</span>
-      <strong id="sehri">--:--</strong>
-    </div>
-    <div class="rakat-detail">
-      <span>ফজর</span>
-      <strong id="fajr">--:--</strong>
-    </div>
-    <div class="rakat-detail">
-      <span>ইফতার (মাগরিব)</span>
-      <strong id="iftar">--:--</strong>
-    </div>
-    <p class="note">রমজানের সেহরি ও ইফতারের সময় স্থানীয় নির্ভরযোগ্য সময়সূচির সঙ্গে মিলিয়ে নেবে।</p>
-  </section>
+<section class="card">
+ <h2 class="section-title">পাঁচ ওয়াক্ত নামাজের সময়</h2>
+ <div id="prayerList"></div>
+ <div class="note">নামাজের সময়ে চাপ দিলে রাকাতের বিবরণ দেখা যাবে।</div>
+</section>
 
-  <!-- মাসিক সময়সূচি -->
-  <section class="card">
-    <h3 class="section-title">এই মাসের সেহরি ও ইফতারের তালিকা</h3>
-    <div id="monthList" class="status">তথ্য লোড হচ্ছে...</div>
-  </section>
+<section class="card">
+ <h2 class="section-title">আরও সুবিধা</h2>
+ <div class="actions">
+  <button class="action" id="qiblaBtn"><b>🧭 কিবলার দিক</b><span>মক্কার দিক ও কোণ</span></button>
+  <button class="action" id="tasbihBtn"><b>📿 ডিজিটাল তাসবিহ</b><span>তাসবিহ গণনা</span></button>
+  <button class="action" id="methodBtn"><b>⚙️ তথ্যের উৎস</b><span>সময় গণনার পদ্ধতি</span></button>
+ </div>
+</section>
 
-  <!-- আগের পাঁচটি নামাজের ক্যাটাগরি ও রাকাত -->
-  <section class="card">
-    <h3 class="section-title">নামাজ ও রাকাতের বিবরণ</h3>
-    <p class="note">রাকাতের সংখ্যায় চাপ দিলে বিস্তারিত দেখা যাবে।</p>
-
-    <div class="rakat-list">
-
-      <div class="rakat-card">
-        <div class="rakat-head" onclick="toggleRakat('fajr-r')">
-          <span class="rakat-name">ফজর</span>
-          <span class="rakat-count">৪ রাকাত⌄</span>
-        </div>
-        <div class="rakat-info" id="fajr-r">
-          <div class="rakat-detail"><span>সুন্নাত</span><strong>২ রাকাত</strong></div>
-          <div class="rakat-detail"><span>ফরজ</span><strong>২ রাকাত</strong></div>
-        </div>
-      </div>
-
-      <div class="rakat-card">
-        <div class="rakat-head" onclick="toggleRakat('dhuhr-r')">
-          <span class="rakat-name">যোহর</span>
-          <span class="rakat-count">১২ রাকাত⌄</span>
-        </div>
-        <div class="rakat-info" id="dhuhr-r">
-          <div class="rakat-detail"><span>সুন্নাত</span><strong>৪ রাকাত</strong></div>
-          <div class="rakat-detail"><span>ফরজ</span><strong>৪ রাকাত</strong></div>
-          <div class="rakat-detail"><span>সুন্নাত</span><strong>২ রাকাত</strong></div>
-          <div class="rakat-detail"><span>নফল</span><strong>২ রাকাত</strong></div>
-        </div>
-      </div>
-
-      <div class="rakat-card">
-        <div class="rakat-head" onclick="toggleRakat('asr-r')">
-          <span class="rakat-name">আসর</span>
-          <span class="rakat-count">৮ রাকাত⌄</span>
-        </div>
-        <div class="rakat-info" id="asr-r">
-          <div class="rakat-detail"><span>সুন্নাত (গায়রে মুয়াক্কাদা)</span><strong>৪ রাকাত</strong></div>
-          <div class="rakat-detail"><span>ফরজ</span><strong>৪ রাকাত</strong></div>
-        </div>
-      </div>
-
-      <div class="rakat-card">
-        <div class="rakat-head" onclick="toggleRakat('maghrib-r')">
-          <span class="rakat-name">মাগরিব</span>
-          <span class="rakat-count">৭ রাকাত⌄</span>
-        </div>
-        <div class="rakat-info" id="maghrib-r">
-          <div class="rakat-detail"><span>ফরজ</span><strong>৩ রাকাত</strong></div>
-          <div class="rakat-detail"><span>সুন্নাত</span><strong>২ রাকাত</strong></div>
-          <div class="rakat-detail"><span>নফল</span><strong>২ রাকাত</strong></div>
-        </div>
-      </div>
-
-      <div class="rakat-card">
-        <div class="rakat-head" onclick="toggleRakat('isha-r')">
-          <span class="rakat-name">এশা</span>
-          <span class="rakat-count">১৭ রাকাত⌄</span>
-        </div>
-        <div class="rakat-info" id="isha-r">
-          <div class="rakat-detail"><span>সুন্নাত</span><strong>৪ রাকাত</strong></div>
-          <div class="rakat-detail"><span>ফরজ</span><strong>৪ রাকাত</strong></div>
-          <div class="rakat-detail"><span>সুন্নাত</span><strong>২ রাকাত</strong></div>
-          <div class="rakat-detail"><span>নফল</span><strong>২ রাকাত</strong></div>
-          <div class="rakat-detail"><span>বিতর</span><strong>৩ রাকাত</strong></div>
-          <div class="rakat-detail"><span>নফল</span><strong>২ রাকাত</strong></div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
+<footer class="footer">
+ GX.Sammim • Prayer Time<br>
+ সময়গুলো গণনাভিত্তিক; স্থানীয় মসজিদের সময়ের সঙ্গে যাচাই করুন।
+</footer>
 </main>
 
-<footer>
-  GX.Sammim • Prayer Time
-  <br>তথ্য সরবরাহ: AlAdhan API
-</footer>
+<div class="modal" id="monthlyModal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h3>মাসিক সেহরি ও ইফতার</h3>
+   <button class="close" data-close="monthlyModal">×</button>
+  </div>
+  <div class="month-row head"><span>তারিখ</span><span>সেহরি শেষ</span><span>ইফতার</span></div>
+  <div id="monthlyList"></div>
+  <p class="info">সেহরির সময় ফজরের ৩ মিনিট আগে দেখানো হয়।</p>
+ </div>
+</div>
+
+<div class="modal" id="qiblaModal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h3>কিবলার দিক</h3>
+   <button class="close" data-close="qiblaModal">×</button>
+  </div>
+  <div class="compass">
+   <div class="needle" id="needle"></div>
+   <div class="center-dot"></div>
+  </div>
+  <div class="next-name" id="degree" style="text-align:center">--°</div>
+  <p class="info" id="qiblaInfo"></p>
+  <p class="info">কম্পাসটি উত্তর দিককে ০° ধরে কোণ দেখায়। ফোনের কম্পাস সেন্সরের সঙ্গে যুক্ত নয়।</p>
+ </div>
+</div>
+
+<div class="modal" id="tasbihModal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h3>ডিজিটাল তাসবিহ</h3>
+   <button class="close" data-close="tasbihModal">×</button>
+  </div>
+  <div class="counter" id="counter">০</div>
+  <div class="counter-buttons">
+   <button class="primary" id="countBtn">গণনা +১</button>
+   <button id="resetBtn">রিসেট</button>
+  </div>
+  <p class="info">গণনা এই ব্রাউজারে সংরক্ষিত থাকবে।</p>
+ </div>
+</div>
+
+<div class="modal" id="methodModal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h3>সময় গণনা ও তথ্য</h3>
+   <button class="close" data-close="methodModal">×</button>
+  </div>
+  <p class="info">সময় AlAdhan API থেকে সংগ্রহ করা হয়। গণনা পদ্ধতি Karachi (Method 1), আসরের হিসাব Hanafi (School 1)।</p>
+  <p class="info">গণনাভিত্তিক সময় স্থানীয় ইসলামিক ফাউন্ডেশন বা মসজিদের সময়ের সঙ্গে কিছুটা ভিন্ন হতে পারে। সেহরির সময় ফজরের ৩ মিনিট আগে দেখানো একটি সতর্কতামূলক ব্যবধান, সরকারি সময় নয়।</p>
+  <p class="info">ইন্টারনেট না থাকলে আগে সংরক্ষিত সময়সূচি দেখানো হবে।</p>
+ </div>
+</div>
 
 <script>
 "use strict";
 
-const API = "https://api.aladhan.com/v1/calendarByCity";
-const TIMEZONE = "Asia/Dhaka";
-const METHOD = 1;
-const SCHOOL = 1;
+const API="https://api.aladhan.com/v1";
+const METHOD=1;
+const SCHOOL=1;
+const BUFFER=3;
+const CACHE="gx_prayer_v3_";
 
-let monthData = [];
-let currentDay = null;
-let currentTimings = null;
-let requestNumber = 0;
-let loadedDate = "";
+const cities={
+ Dhaka:{lat:23.8103,lon:90.4125},
+ Sylhet:{lat:24.8949,lon:91.8687},
+ Chittagong:{lat:22.3569,lon:91.7832},
+ Rajshahi:{lat:24.3745,lon:88.6042},
+ Khulna:{lat:22.8456,lon:89.5403}
+};
 
-const $ = id => document.getElementById(id);
+const names={
+ Fajr:"ফজর",Dhuhr:"যোহর",Asr:"আসর",
+ Maghrib:"মাগরিব",Isha:"এশা"
+};
 
-/* বাংলাদেশ সময় */
-function dhakaParts(){
-  const parts = new Intl.DateTimeFormat("en-GB",{
-    timeZone:TIMEZONE,
-    year:"numeric",
-    month:"2-digit",
-    day:"2-digit",
-    hour:"2-digit",
-    minute:"2-digit",
-    second:"2-digit",
-    hourCycle:"h23"
-  }).formatToParts(new Date());
+const rakats={
+ Fajr:"২ রাকাত সুন্নত + ২ রাকাত ফরজ = ৪ রাকাত",
+ Dhuhr:"৪ রাকাত সুন্নত + ৪ রাকাত ফরজ + ২ রাকাত সুন্নত + ২ রাকাত নফল = ১২ রাকাত",
+ Asr:"৪ রাকাত সুন্নত গায়রে মুয়াক্কাদা + ৪ রাকাত ফরজ = ৮ রাকাত",
+ Maghrib:"৩ রাকাত ফরজ + ২ রাকাত সুন্নত + ২ রাকাত নফল = ৭ রাকাত",
+ Isha:"৪ রাকাত সুন্নত গায়রে মুয়াক্কাদা + ৪ রাকাত ফরজ + ২ রাকাত সুন্নত + ২ রাকাত নফল + ৩ রাকাত বিতর + ২ রাকাত নফল = ১৭ রাকাত"
+};
 
-  const out={};
-  parts.forEach(p=>out[p.type]=p.value);
-  return out;
+const bnDigits="০১২৩৪৫৬৭৮৯";
+const weekdays=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+const months=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+
+const $=id=>document.getElementById(id);
+let city=$("city").value;
+let monthData=[];
+let timezone="Asia/Dhaka";
+let tasbih=Number(localStorage.getItem("gx_tasbih")||0);
+let requestId=0;
+
+function bn(v){
+ return String(v).replace(/[0-9]/g,d=>bnDigits[Number(d)]);
 }
-
-function dateKey(p){
-  return `${p.year}-${p.month}-${p.day}`;
+function showError(message){
+ $("banner").textContent=message;
+ $("banner").classList.add("show");
 }
-
-function cleanTime(value){
-  if(!value) return "--:--";
-  const match=String(value).match(/\d{1,2}:\d{2}/);
-  return match?match[0]:"--:--";
+function clearError(){
+ $("banner").classList.remove("show");
 }
-
-function timeToMinutes(value){
-  const t=cleanTime(value);
-  if(t==="--:--") return NaN;
-  const [h,m]=t.split(":").map(Number);
-  return h*60+m;
+function getParts(date=new Date()){
+ const f=new Intl.DateTimeFormat("en-GB",{
+  timeZone:timezone,year:"numeric",month:"2-digit",
+  day:"2-digit",hour:"2-digit",minute:"2-digit",
+  second:"2-digit",hourCycle:"h23"
+ });
+ const o={};
+ f.formatToParts(date).forEach(p=>{
+  if(p.type!=="literal")o[p.type]=p.value;
+ });
+ return {
+  year:+o.year,month:+o.month,day:+o.day,
+  hour:+o.hour,minute:+o.minute,second:+o.second
+ };
 }
-
-function setMessage(message,type="status"){
-  $("message").className=type;
-  $("message").textContent=message;
+function dateKey(y,m,d){
+ return y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
 }
-
-/* API অনুরোধে সময়সীমা */
-async function fetchWithTimeout(url,timeout=15000){
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),timeout);
+function zonedEpoch(y,m,d,h,min){
+ const target=Date.UTC(y,m-1,d,h,min,0);
+ let guess=target;
+ for(let i=0;i<3;i++){
+  const p=getParts(new Date(guess));
+  const represented=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second);
+  guess+=target-represented;
+ }
+ return guess;
+}
+function parseTime(value){
+ const match=String(value||"").match(/(\d{1,2}):(\d{2})/);
+ if(!match)return null;
+ return {h:+match[1],m:+match[2]};
+}
+function timeText(value){
+ const p=parseTime(value);
+ if(!p)return "--:--";
+ const h=p.h%12||12;
+ return bn(String(h).padStart(2,"0")+":"+String(p.m).padStart(2,"0"))+(p.h>=12?" PM":" AM");
+}
+function subtractMinutes(value,minutes){
+ const p=parseTime(value);
+ if(!p)return "--:--";
+ const total=(p.h*60+p.m-minutes+1440)%1440;
+ return timeText(String(Math.floor(total/60)).padStart(2,"0")+":"+String(total%60).padStart(2,"0"));
+}
+function cacheKey(y,m){
+ return CACHE+city+"_"+y+"_"+m;
+}
+async function fetchJson(url){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),12000);
+ try{
+  const response=await fetch(url,{signal:controller.signal,cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const json=await response.json();
+  if(json.code!==200||!json.data)throw new Error("Invalid API data");
+  return json.data;
+ }finally{
+  clearTimeout(timer);
+ }
+}
+async function getMonth(y,m,id){
+ const key=cacheKey(y,m);
+ const c=cities[city];
+ const urls=[
+  `${API}/calendarByCity?city=${encodeURIComponent(city)}&country=Bangladesh&method=${METHOD}&school=${SCHOOL}&month=${m}&year=${y}`,
+  `${API}/calendar/${y}/${m}?latitude=${c.lat}&longitude=${c.lon}&method=${METHOD}&school=${SCHOOL}`
+ ];
+ let error;
+ for(const url of urls){
   try{
-    const response=await fetch(url,{
-      method:"GET",
-      headers:{"Accept":"application/json"},
-      cache:"no-store",
-      signal:controller.signal
-    });
-    if(!response.ok) throw new Error("সার্ভার সমস্যা: HTTP "+response.status);
-    return await response.json();
-  }finally{
-    clearTimeout(timer);
+   const data=await fetchJson(url);
+   if(id!==requestId)return null;
+   const result={
+    data,
+    timezone:data[0]?.meta?.timezone||"Asia/Dhaka",
+    savedAt:Date.now()
+   };
+   try{localStorage.setItem(key,JSON.stringify(result));}catch(e){}
+   return result;
+  }catch(e){error=e;}
+ }
+ try{
+  const cached=JSON.parse(localStorage.getItem(key)||"null");
+  if(cached?.data?.length){
+   showError("API সংযোগ পাওয়া যায়নি। সংরক্ষিত সময়সূচি দেখানো হচ্ছে।");
+   return cached;
   }
+ }catch(e){}
+ throw error||new Error("No data");
 }
-
-function cacheKey(city,year,month){
-  return `gx_prayer_${city}_${year}_${month}`;
+function convertDay(item){
+ const g=item.date.gregorian;
+ return {
+  year:+g.year,month:+g.month.number,day:+g.day,
+  timings:item.timings,hijri:item.date.hijri
+ };
 }
+async function loadMonth(){
+ const id=++requestId;
+ clearError();
+ $("updated").textContent="সময়সূচি আপডেট হচ্ছে...";
+ $("nextPrayer").textContent="লোড হচ্ছে...";
+ try{
+  const p=getParts();
+  const current=await getMonth(p.year,p.month,id);
+  if(!current||id!==requestId)return;
+  timezone=current.timezone||"Asia/Dhaka";
+  let all=current.data.map(convertDay);
 
-function readCache(city,year,month){
-  try{
-    const raw=localStorage.getItem(cacheKey(city,year,month));
-    if(!raw) return null;
-    const saved=JSON.parse(raw);
-    if(Date.now()-saved.time>7*24*60*60*1000) return null;
-    return Array.isArray(saved.data)?saved.data:null;
-  }catch(e){
-    return null;
-  }
+  // পরের মাসের তথ্যও আনা হয়, যাতে মাসের শেষ দিনে
+  // এশার পর পরের দিনের ফজরের কাউন্টডাউন ঠিক থাকে।
+  const nextDate=new Date(Date.UTC(p.year,p.month,1));
+  const next=await getMonth(nextDate.getUTCFullYear(),nextDate.getUTCMonth()+1,id);
+  if(id!==requestId)return;
+  if(next)all=all.concat(next.data.map(convertDay));
+
+  monthData=all;
+  $("updated").textContent="সর্বশেষ আপডেট: "+new Date().toLocaleString("bn-BD");
+  renderDay();
+  renderMonthly();
+ }catch(error){
+  showError("নামাজের সময় আনা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার আপডেট করুন।");
+  $("updated").textContent="সময়সূচি লোড ব্যর্থ";
+  $("nextPrayer").textContent="তথ্য পাওয়া যায়নি";
+  $("countdown").textContent="--:--:--";
+ }
 }
-
-function saveCache(city,year,month,data){
-  try{
-    localStorage.setItem(cacheKey(city,year,month),JSON.stringify({
-      time:Date.now(),
-      data
-    }));
-  }catch(e){}
+function todayData(){
+ const p=getParts();
+ return monthData.find(d=>d.year===p.year&&d.month===p.month&&d.day===p.day);
 }
-
-function validDay(item){
-  return !!(
-    item &&
-    item.date &&
-    item.date.gregorian &&
-    item.date.gregorian.day &&
-    item.timings &&
-    item.timings.Fajr &&
-    item.timings.Dhuhr &&
-    item.timings.Asr &&
-    item.timings.Maghrib &&
-    item.timings.Isha
-  );
+function prayerEpoch(day,key){
+ const p=parseTime(day?.timings?.[key]);
+ if(!p)return null;
+ return zonedEpoch(day.year,day.month,day.day,p.h,p.m);
 }
+function renderClock(){
+ const p=getParts();
+ const h=p.hour%12||12;
+ $("clock").textContent=bn(
+  String(h).padStart(2,"0")+":"+
+  String(p.minute).padStart(2,"0")+":"+
+  String(p.second).padStart(2,"0")
+ )+(p.hour>=12?" PM":" AM");
 
-/* তথ্য লোড */
-async function loadData(){
-  const myRequest=++requestNumber;
-  const city=$("city").value;
-  const now=dhakaParts();
-  const year=Number(now.year);
-  const month=Number(now.month);
+ const d=new Date(Date.UTC(p.year,p.month-1,p.day));
+ $("date").textContent=weekdays[d.getUTCDay()]+", "+
+  bn(p.day)+" "+months[p.month-1]+" "+bn(p.year);
+}
+function hijriText(h){
+ if(!h)return "হিজরি তারিখ পাওয়া যায়নি";
+ const names={
+  Muharram:"মুহাররম",Safar:"সফর",
+  "Rabi al-Awwal":"রবিউল আউয়াল",
+  "Rabi al-Thani":"রবিউস সানি",
+  "Jumada al-Awwal":"জমাদিউল আউয়াল",
+  "Jumada al-Thani":"জমাদিউস সানি",
+  Rajab:"রজব",Shaban:"শাবান",Ramadan:"রমজান",
+  Shawwal:"শাওয়াল","Dhu al-Qidah":"জিলকদ",
+  "Dhu al-Hijjah":"জিলহজ"
+ };
+ return bn(h.day)+" "+(names[h.month.en]||h.month.en)+" "+bn(h.year)+" হিজরি";
+}
+function renderPrayerList(day){
+ const wrap=$("prayerList");
+ wrap.innerHTML="";
+ Object.keys(names).forEach(key=>{
+  const row=document.createElement("div");
+  row.className="prayer-row";
+  row.dataset.key=key;
+  const name=document.createElement("span");
+  name.textContent=names[key];
+  const time=document.createElement("span");
+  time.className="time";
+  time.textContent=timeText(day.timings[key]);
+  row.append(name,time);
 
-  $("refreshBtn").disabled=true;
-  $("refreshBtn").textContent="তথ্য আনা হচ্ছে...";
-  setMessage("নামাজের সময়সূচি লোড হচ্ছে...");
-
-  monthData=[];
-  currentDay=null;
-  currentTimings=null;
-
-  const cached=readCache(city,year,month);
-
-  if(cached && cached.length){
-    monthData=cached;
-    updateUI();
-    setMessage("সংরক্ষিত তথ্য দেখানো হচ্ছে। নতুন তথ্য যাচাই চলছে...");
-  }
-
-  const params=new URLSearchParams({
-    city,
-    country:"Bangladesh",
-    method:String(METHOD),
-    school:String(SCHOOL),
-    month:String(month),
-    year:String(year)
+  row.addEventListener("click",()=>{
+   const already=row.nextElementSibling;
+   wrap.querySelectorAll(".rakat").forEach(x=>x.remove());
+   wrap.querySelectorAll(".prayer-row").forEach(x=>x.classList.remove("active"));
+   if(already&&already.classList.contains("rakat"))return;
+   row.classList.add("active");
+   const detail=document.createElement("div");
+   detail.className="rakat open";
+   detail.textContent=rakats[key];
+   row.after(detail);
   });
-
-  try{
-    const result=await fetchWithTimeout(API+"?"+params.toString());
-
-    if(myRequest!==requestNumber) return;
-
-    if(!result || result.code!==200 || !Array.isArray(result.data)){
-      throw new Error(result?.status || "API থেকে তথ্য পাওয়া যায়নি");
-    }
-
-    if(result.data.length<28 || !result.data.every(validDay)){
-      throw new Error("API-এর তথ্য অসম্পূর্ণ বা ভুল ফরম্যাটে এসেছে");
-    }
-
-    monthData=result.data;
-    saveCache(city,year,month,monthData);
-    loadedDate=dateKey(dhakaParts());
-
-    updateUI();
-    setMessage("সর্বশেষ নামাজের সময় সফলভাবে আপডেট হয়েছে।","success");
-
-  }catch(error){
-    if(myRequest!==requestNumber) return;
-
-    if(monthData.length){
-      setMessage(
-        "নতুন তথ্য আনা যায়নি। সংরক্ষিত তথ্য দেখানো হচ্ছে। কারণ: "+error.message,
-        "error"
-      );
-      updateUI();
-    }else{
-      setMessage(
-        "তথ্য পাওয়া যায়নি: "+error.message+
-        "\nইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
-        "error"
-      );
-      $("prayerGrid").innerHTML='<div class="error">নামাজের সময় পাওয়া যায়নি।</div>';
-      $("monthList").textContent="মাসিক তথ্য পাওয়া যায়নি।";
-    }
-  }finally{
-    if(myRequest===requestNumber){
-      $("refreshBtn").disabled=false;
-      $("refreshBtn").textContent="সময় আপডেট করুন";
-    }
-  }
+  wrap.append(row);
+ });
 }
-
-/* আজকের তারিখের তথ্য বের করা */
-function findToday(){
-  const p=dhakaParts();
-  const today=dateKey(p);
-
-  return monthData.find(item=>{
-    const g=item.date.gregorian;
-    const parts=String(g.date).split("-");
-    if(parts.length!==3) return false;
-
-    const itemKey=`${parts[2]}-${parts[1]}-${parts[0]}`;
-    return itemKey===today;
+function renderDay(){
+ const day=todayData();
+ if(!day){
+  showError("আজকের তারিখের সময়সূচি পাওয়া যায়নি।");
+  return;
+ }
+ $("hijri").textContent=hijriText(day.hijri);
+ $("sehri").textContent=subtractMinutes(day.timings.Fajr,BUFFER);
+ $("iftar").textContent=timeText(day.timings.Maghrib);
+ renderPrayerList(day);
+ updateNext();
+}
+function updateNext(){
+ const now=Date.now();
+ const today=todayData();
+ if(!today){
+  $("nextPrayer").textContent="সময়সূচি নেই";
+  $("countdown").textContent="--:--:--";
+  return;
+ }
+ let next=null;
+ for(const key of Object.keys(names)){
+  const epoch=prayerEpoch(today,key);
+  if(epoch!==null&&epoch>now){
+   next={key,epoch};
+   break;
+  }
+ }
+ if(!next){
+  const p=getParts();
+  const tomorrow=new Date(Date.UTC(p.year,p.month-1,p.day+1));
+  const y=tomorrow.getUTCFullYear();
+  const m=tomorrow.getUTCMonth()+1;
+  const d=tomorrow.getUTCDate();
+  const nextDay=monthData.find(x=>x.year===y&&x.month===m&&x.day===d);
+  if(nextDay){
+   const epoch=prayerEpoch(nextDay,"Fajr");
+   if(epoch)next={key:"Fajr",epoch};
+  }
+ }
+ if(!next){
+  $("nextPrayer").textContent="সময় পাওয়া যায়নি";
+  $("countdown").textContent="--:--:--";
+  return;
+ }
+ const seconds=Math.max(0,Math.floor((next.epoch-now)/1000));
+ const hh=Math.floor(seconds/3600);
+ const mm=Math.floor((seconds%3600)/60);
+ const ss=seconds%60;
+ $("nextPrayer").textContent=names[next.key];
+ $("countdown").textContent=bn(
+  String(hh).padStart(2,"0")+":"+
+  String(mm).padStart(2,"0")+":"+
+  String(ss).padStart(2,"0")
+ );
+}
+function renderMonthly(){
+ const wrap=$("monthlyList");
+ wrap.innerHTML="";
+ const p=getParts();
+ monthData.filter(d=>d.year===p.year&&d.month===p.month)
+ .sort((a,b)=>a.day-b.day).forEach(day=>{
+  const row=document.createElement("div");
+  row.className="month-row";
+  if(day.day===p.day)row.classList.add("today");
+  [
+   bn(day.day),
+   subtractMinutes(day.timings.Fajr,BUFFER),
+   timeText(day.timings.Maghrib)
+  ].forEach(value=>{
+   const span=document.createElement("span");
+   span.textContent=value;
+   row.append(span);
   });
+  wrap.append(row);
+ });
+}
+function qiblaBearing(lat,lon){
+ const kaabaLat=21.422487;
+ const kaabaLon=39.826206;
+ const r=Math.PI/180;
+ const a=lat*r,b=kaabaLat*r,dl=(kaabaLon-lon)*r;
+ const y=Math.sin(dl);
+ const x=Math.cos(a)*Math.tan(b)-Math.sin(a)*Math.cos(dl);
+ return (Math.atan2(y,x)/r+360)%360;
+}
+function openModal(id){$(id).classList.add("show");}
+function closeModal(id){$(id).classList.remove("show");}
+
+function renderTasbih(){
+ $("counter").textContent=bn(tasbih);
+ try{localStorage.setItem("gx_tasbih",String(tasbih));}catch(e){}
 }
 
-/* স্ক্রিনে তথ্য দেখানো */
-function updateUI(){
-  currentDay=findToday();
+$("city").addEventListener("change",e=>{
+ city=e.target.value;
+ try{localStorage.setItem("gx_city",city);}catch(e){}
+ loadMonth();
+});
+$("refresh").addEventListener("click",loadMonth);
+$("monthlyBtn").addEventListener("click",()=>{
+ renderMonthly();
+ openModal("monthlyModal");
+});
+$("qiblaBtn").addEventListener("click",()=>{
+ const c=cities[city];
+ const degree=qiblaBearing(c.lat,c.lon);
+ $("degree").textContent=bn(degree.toFixed(1))+"° উত্তর থেকে";
+ $("needle").style.transform="rotate("+degree+"deg)";
+ $("qiblaInfo").textContent="নির্বাচিত শহর: "+$("city").selectedOptions[0].textContent;
+ openModal("qiblaModal");
+});
+$("tasbihBtn").addEventListener("click",()=>{
+ renderTasbih();
+ openModal("tasbihModal");
+});
+$("countBtn").addEventListener("click",()=>{
+ tasbih++;
+ renderTasbih();
+});
+$("resetBtn").addEventListener("click",()=>{
+ tasbih=0;
+ renderTasbih();
+});
+$("methodBtn").addEventListener("click",()=>openModal("methodModal"));
 
-  if(!currentDay){
-    $("prayerGrid").innerHTML=
-      '<div class="error">আজকের তারিখের তথ্য পাওয়া যায়নি।</div>';
-    return;
+document.querySelectorAll("[data-close]").forEach(button=>{
+ button.addEventListener("click",()=>closeModal(button.dataset.close));
+});
+document.querySelectorAll(".modal").forEach(modal=>{
+ modal.addEventListener("click",e=>{
+  if(e.target===modal)closeModal(modal.id);
+ });
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+  document.querySelectorAll(".modal.show").forEach(m=>closeModal(m.id));
+ }
+});
+
+window.addEventListener("online",loadMonth);
+window.addEventListener("offline",()=>{
+ showError("ইন্টারনেট সংযোগ নেই। সংরক্ষিত সময় থাকলে সেটি দেখানো হবে।");
+});
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden){
+  renderClock();
+  updateNext();
+ }
+});
+
+setInterval(renderClock,1000);
+setInterval(updateNext,1000);
+
+(function init(){
+ try{
+  const saved=localStorage.getItem("gx_city");
+  if(saved&&cities[saved]){
+   city=saved;
+   $("city").value=saved;
   }
-
-  currentTimings=currentDay.timings;
-  const t=currentTimings;
-
-  const hijri=currentDay.date.hijri;
-  $("hijriText").textContent=hijri
-    ? `${hijri.day} ${hijri.month.en} ${hijri.year} হিজরি`
-    : "হিজরি তারিখ পাওয়া যায়নি";
-
-  $("sehri").textContent=cleanTime(t.Imsak||t.Fajr);
-  $("fajr").textContent=cleanTime(t.Fajr);
-  $("iftar").textContent=cleanTime(t.Maghrib);
-
-  const prayers=[
-    ["ফজর",t.Fajr],
-    ["সূর্যোদয়",t.Sunrise],
-    ["যোহর",t.Dhuhr],
-    ["আসর",t.Asr],
-    ["মাগরিব",t.Maghrib],
-    ["এশা",t.Isha]
-  ];
-
-  $("prayerGrid").innerHTML=prayers.map(([name,time])=>`
-    <div class="prayer" data-prayer="${name}">
-      <strong>${name}</strong>
-      <strong>${cleanTime(time)}</strong>
-    </div>
-  `).join("");
-
-  renderMonth();
-  updateCountdown();
-}
-
-/* মাসিক তালিকা */
-function renderMonth(){
-  const rows=monthData.map(item=>{
-    const g=item.date.gregorian;
-    const isToday=item===currentDay;
-
-    return `
-      <div class="month-row ${isToday?"today":""}">
-        <span>${g.day} ${g.month.en}</span>
-        <span>সেহরি: ${cleanTime(item.timings.Imsak||item.timings.Fajr)}</span>
-        <span>ইফতার: ${cleanTime(item.timings.Maghrib)}</span>
-      </div>
-    `;
-  }).join("");
-
-  $("monthList").innerHTML=rows||"তথ্য পাওয়া যায়নি";
-}
-
-/* পরবর্তী নামাজের কাউন্টডাউন */
-function updateCountdown(){
-  if(!currentTimings) return;
-
-  const p=dhakaParts();
-  const nowMinutes=Number(p.hour)*60+Number(p.minute);
-  const nowSeconds=Number(p.second);
-
-  const list=[
-    ["ফজর",currentTimings.Fajr],
-    ["যোহর",currentTimings.Dhuhr],
-    ["আসর",currentTimings.Asr],
-    ["মাগরিব",currentTimings.Maghrib],
-    ["এশা",currentTimings.Isha]
-  ];
-
-  let next=null;
-
-  for(const [name,time] of list){
-    const minutes=timeToMinutes(time);
-    if(Number.isFinite(minutes) && minutes>nowMinutes){
-      next={name,minutes};
-      break;
-    }
-  }
-
-  let remaining;
-
-  if(next){
-    remaining=(next.minutes-nowMinutes)*60-nowSeconds;
-    $("nextName").textContent=next.name;
-    $("nextLabel").textContent="পরবর্তী নামাজ";
-  }else{
-    const fajr=timeToMinutes(currentTimings.Fajr);
-    remaining=(1440-nowMinutes+fajr)*60-nowSeconds;
-    $("nextName").textContent="আগামীকালের ফজর";
-    $("nextLabel").textContent="পরবর্তী ওয়াক্ত";
-  }
-
-  remaining=Math.max(0,remaining);
-
-  const h=Math.floor(remaining/3600);
-  const m=Math.floor((remaining%3600)/60);
-  const s=remaining%60;
-
-  $("countdown").textContent=
-    `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
-
-  document.querySelectorAll(".prayer").forEach(el=>{
-    el.classList.remove("active");
-  });
-
-  if(next){
-    const active=document.querySelector(`[data-prayer="${next.name}"]`);
-    if(active) active.classList.add("active");
-  }
-}
-
-/* ঘড়ি */
-function updateClock(){
-  const p=dhakaParts();
-
-  $("clock").textContent=
-    `${p.hour}:${p.minute}:${p.second}`;
-
-  const now=new Date();
-  $("dateText").textContent=new Intl.DateTimeFormat("bn-BD",{
-    timeZone:TIMEZONE,
-    weekday:"long",
-    day:"numeric",
-    month:"long",
-    year:"numeric"
-  }).format(now);
-
-  const today=dateKey(p);
-
-  if(loadedDate && today!==loadedDate){
-    loadData();
-  }
-
-  updateCountdown();
-}
-
-/* আগের মতো রাকাতের বিস্তারিত খোলা ও বন্ধ */
-function toggleRakat(id){
-  const selected=$(id);
-  if(!selected) return;
-
-  const isOpen=selected.classList.contains("show-rakat");
-
-  document.querySelectorAll(".rakat-info").forEach(item=>{
-    item.classList.remove("show-rakat");
-  });
-
-  if(!isOpen){
-    selected.classList.add("show-rakat");
-  }
-}
-
-/* শহর পরিবর্তন */
-$("city").addEventListener("change",loadData);
-
-/* আপডেট বাটন */
-$("refreshBtn").addEventListener("click",loadData);
-
-/* শুরু */
-updateClock();
-setInterval(updateClock,1000);
-loadData();
+ }catch(e){}
+ renderClock();
+ renderTasbih();
+ loadMonth();
+})();
 </script>
-
 </body>
 </html>
