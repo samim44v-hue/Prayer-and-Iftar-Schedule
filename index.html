@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#050a14" />
+<title>GX.Sammim | Prayer Time</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+  --glass: rgba(255, 255, 255, 0.05);
+  --gold: #ffcc00;
+  --neon: #00d2ff;
+  --danger: #ff4d6d;
+  --success: #2ecc71;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #050a14;
+  color: white;
+  font-family: 'Noto Serif Bengali', serif;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+.app { width: 100%; max-width: 400px; padding: 15px; }
+
+#clock {
+  font-size: 3.2rem; text-align: center; margin: 10px 0;
+  font-weight: 800; color: #fff;
+  text-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+
+.card {
+  background: var(--glass); border-radius: 15px; padding: 15px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(0, 210, 255, 0.3);
+  box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.glow { transition: box-shadow 0.3s ease; }
+.glow:hover { box-shadow: 0 0 22px rgba(0, 210, 255, 0.35); }
+
+.header-design { text-align: center; margin-bottom: 20px; }
+.mosque-main { font-size: 55px; color: var(--neon); filter: drop-shadow(0 0 10px var(--neon)); line-height: 1; }
+.neon-line { height: 2px; width: 60%; background: var(--neon); margin: 10px auto; box-shadow: 0 0 10px var(--neon); }
+.developer-name { font-size: 19px; font-weight: bold; color: #fff; }
+
+/* Location bar */
+.location-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px;
+  background: rgba(0, 210, 255, 0.08);
+  border: 1px solid rgba(0, 210, 255, 0.25);
+  border-radius: 10px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+  color: var(--neon);
+  transition: all 0.3s ease;
+}
+.location-bar.detecting {
+  color: #aaa;
+  border-color: rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.04);
+}
+.location-bar.detecting i { animation: spin 2s linear infinite; }
+.location-bar.error {
+  color: var(--danger);
+  border-color: rgba(255,77,109,0.4);
+  background: rgba(255,77,109,0.08);
+}
+.location-bar i { color: var(--gold); flex-shrink: 0; }
+.location-bar.error i { color: var(--danger); }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+select {
+  width: 100%; padding: 12px; border-radius: 10px;
+  background: #0a111e; color: white;
+  border: 1px solid var(--neon); margin-bottom: 20px;
+  outline: none; font-family: inherit; font-size: 1rem;
+  -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300d2ff'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 20px;
+  padding-right: 35px;
+}
+
+.ramadan-combined { display: flex; justify-content: space-around; text-align: center; align-items: center; }
+.divider { width: 1px; height: 40px; background: rgba(0, 210, 255, 0.3); }
+.ramadan-box span { font-size: 1.5rem; color: var(--gold); font-weight: bold; display: block; margin-top: 5px; font-variant-numeric: tabular-nums; }
+.ramadan-box p { font-size: 0.85rem; color: #00d2ff; margin: 0; }
+
+.time-row { display: flex; justify-content: space-between; padding: 15px 5px; border-bottom: 1px solid #222; cursor: pointer; font-variant-numeric: tabular-nums; }
+.time-row:last-of-type { border-bottom: none; }
+.status-highlight { color: var(--neon); font-weight: bold; }
+.next-time-inline { color: var(--gold); font-weight: bold; margin-left: 5px; font-variant-numeric: tabular-nums; }
+
+.list-title { margin: 0 0 8px 0; color: var(--neon); font-size: 1rem; text-align: center; }
+.monthly-list-container { margin-top: 10px; }
+.gold-text { color: var(--gold); font-size: 0.9rem; text-align: center; margin: 4px 0 0 0; }
+
+.modal {
+  display: none; position: fixed; z-index: 1000; left: 0; top: 0;
+  width: 100%; height: 100%; background-color: rgba(0,0,0,0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.modal.show { display: block; }
+.modal-content {
+  background: #0a111e; margin: 5% auto; padding: 20px;
+  border: 1px solid var(--neon); width: 90%; max-width: 380px;
+  border-radius: 20px; box-shadow: 0 0 30px var(--neon);
+  position: relative; max-height: 80vh; overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.close-btn { color: white; float: right; font-size: 28px; font-weight: bold; cursor: pointer; line-height: 1; padding: 4px 8px; }
+
+.list-item {
+  display: flex; justify-content: space-between; padding: 12px 5px;
+  border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 11px;
+  align-items: center;
+}
+.today-highlight {
+  background: rgba(0, 210, 255, 0.2) !important;
+  border: 1px solid var(--neon);
+  border-radius: 8px;
+  box-shadow: 0 0 10px var(--neon);
+}
+.day-num { width: 22px; color: var(--neon); font-weight: bold; }
+
+.rakat-info {
+  max-height: 0; opacity: 0; overflow: hidden;
+  background: rgba(0, 210, 255, 0.05);
+  transition: all 0.3s; text-align: center;
+}
+.show-rakat {
+  max-height: 100px; opacity: 1; padding: 10px;
+  border: 1px solid var(--neon); margin: 5px 0; border-radius: 8px;
+}
+
+.banner {
+  display: none; text-align: center; font-size: 12px;
+  padding: 8px; border-radius: 10px; margin-bottom: 15px;
+  background: rgba(255, 77, 109, 0.15);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+.banner.show { display: block; }
+
+@media (max-width: 360px) {
+  #clock { font-size: 2.6rem; }
+  .ramadan-box span { font-size: 1.25rem; }
+  .location-bar { font-size: 0.8rem; padding: 8px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header-design">
+    <div class="mosque-main">🕌</div>
+    <div class="neon-line"></div>
+    <div class="developer-name">GX.Sammim | Prayer Time</div>
+  </div>
+
+  <div class="location-bar" id="locationBar">
+    <i class="fas fa-location-dot"></i>
+    <span id="locationText">অবস্থান শনাক্ত হচ্ছে...</span>
+  </div>
+
+  <div id="netBanner" class="banner">⚠️ ইন্টারনেট সংযোগ নেই — ক্যাশ করা সময় দেখানো হচ্ছে</div>
+
+  <select id="city" aria-label="শহর নির্বাচন">
+    <option value="__auto__">🎯 অটো (আমার অবস্থান)</option>
+    <option value="Dhaka">📍 ঢাকা</option>
+    <option value="Sylhet">📍 সিলেট</option>
+    <option value="Chittagong">📍 চট্টগ্রাম</option>
+    <option value="Rajshahi">📍 রাজশাহী</option>
+    <option value="Khulna">📍 খুলনা</option>
+    <option value="Barisal">📍 বরিশাল</option>
+    <option value="Rangpur">📍 রংপুর</option>
+    <option value="Mymensingh">📍 ময়মনসিংহ</option>
+  </select>
+
+  <div class="card clock-card glow">
+    <h2 id="clock">00:00:00</h2>
+    <p id="today">লোড হচ্ছে...</p>
+    <p id="hijriDate" class="gold-text"></p>
+  </div>
+
+  <div class="card ramadan-combined glow" onclick="showMonthlySchedule()" style="cursor:pointer;">
+    <div class="ramadan-box">
+      <p><i class="fas fa-sun"></i> সেহরি শেষ</p>
+      <span id="Sehri">--:--</span>
+    </div>
+    <div class="divider"></div>
+    <div class="ramadan-box">
+      <p><i class="fas fa-moon"></i> ইফতার</p>
+      <span id="Iftar">--:--</span>
+    </div>
+  </div>
+
+  <div class="card status-card glow" onclick="toggleStatusView()" style="cursor:pointer;">
+    <div class="status-wrapper">
+      <span id="prayerStatus" class="status-highlight">লোড হচ্ছে...</span>
+      <span id="nextTime" class="next-time-inline"></span>
+    </div>
+  </div>
+
+  <div class="card list-card glow">
+    <h3 class="list-title">নামাজের সময়সূচী</h3>
+    <div class="prayer-list">
+      <div class="time-row" onclick="toggleRakat('fajr-r')"><span>ফজর</span><span id="Fajr">--:--</span></div>
+      <div id="fajr-r" class="rakat-info">ফজর: ৪ রাকাত (২ সুন্নাত, ২ ফরজ)</div>
+
+      <div class="time-row" onclick="toggleRakat('dhuhr-r')"><span>যোহর</span><span id="Dhuhr">--:--</span></div>
+      <div id="dhuhr-r" class="rakat-info">যোহর: ১২ রাকাত (৪ সুন্নাত, ৪ ফরজ, ২ সুন্নাত, ২ নফল)</div>
+
+      <div class="time-row" onclick="toggleRakat('asr-r')"><span>আসর</span><span id="Asr">--:--</span></div>
+      <div id="asr-r" class="rakat-info">আসর: ৮ রাকাত (৪ সুন্নাত, ৪ ফরজ)</div>
+
+      <div class="time-row" onclick="toggleRakat('maghrib-r')"><span>মাগরিব</span><span id="Maghrib">--:--</span></div>
+      <div id="maghrib-r" class="rakat-info">মাগরিব: ৭ রাকাত (৩ ফরজ, ২ সুন্নাত, ২ নফল)</div>
+
+      <div class="time-row" onclick="toggleRakat('isha-r')"><span>এশা</span><span id="Isha">--:--</span></div>
+      <div id="isha-r" class="rakat-info">এশা: ১৭ রাকাত (৪ সুন্নাত, ৪ ফরজ, ২ সুন্নাত, ২ নফল, ৩ বিতর, ২ নফল)</div>
+    </div>
+  </div>
+
+</div>
+
+<div id="monthlyModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <h3 style="color:var(--neon); text-align:center; font-size:18px;">৩০ দিনের সেহরি ও ইফতার</h3>
+    <div id="monthlyList" class="monthly-list-container"></div>
+    <p style="font-size:10px; text-align:center; color:#aaa; margin-top:10px;">(১০ সেকেন্ড পর অটো বন্ধ হবে)</p>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ===================== CONFIG ===================== */
+const SEHRI_OFFSET_MINUTES     = 3;
+const AUTO_CYCLE_MS            = 10000;
+const MODAL_AUTO_CLOSE_MS      = 10000;
+const DAY_CHECK_MS             = 60000;
+const TIME_SYNC_MS             = 3600000;   // ১ ঘণ্টা পর পর সময় সিঙ্ক
+const MANUAL_CYCLE_HOLD_MS     = 30000;
+const FETCH_TIMEOUT_MS         = 12000;
+const MAX_RETRIES              = 2;
+const CACHE_VERSION            = 'v3';
+const CACHE_MAX_AGE_DAYS       = 45;
+const LOCATION_THRESHOLD_M     = 10000;     // ১০ কিমি সরলে রিফ্রেশ
+const DEFAULT_METHOD           = 1;         // Karachi/IslamicFinder
+
+/* ===================== STATE ===================== */
+let pTimes           = null;
+let timeOffset       = 0;
+let modalTimer       = null;
+let statusView       = 0;
+let autoCycleEnabled = true;
+let manualCycleTimer = null;
+let lastLoadedKey    = '';
+let currentRequestId = 0;
+let wakeLock         = null;
+
+let locationMode     = 'auto';      // 'auto' | 'city'
+let selectedCity     = 'Dhaka';
+let userLocation     = null;        // { lat, lon, city, country, countryCode }
+let currentTimezone  = 'Asia/Dhaka';
+let watchId          = null;
+let lastFetchMonth   = '';
+
+/* ===================== CONSTANTS ===================== */
+const HIJRI_MONTHS_BN = {
+  'Muharram':'মুহাররম','Safar':'সফর',
+  'Rabi al-Awwal':'রবিউল আউয়াল','Rabi al-Thani':'রবিউস সানি',
+  'Jumada al-Awwal':'জমাদিউল আউয়াল','Jumada al-Thani':'জমাদিউস সানি',
+  'Rajab':'রজব','Shaban':'শাবান','Ramadan':'রমজান',
+  'Shawwal':'শাওয়াল','Dhu al-Qidah':'জিলকদ','Dhu al-Hijjah':'জিলহজ'
+};
+
+const CITY_NAMES_BN = {
+  'Dhaka':'ঢাকা','Chattogram':'চট্টগ্রাম','Chittagong':'চট্টগ্রাম',
+  'Sylhet':'সিলেট','Rajshahi':'রাজশাহী','Khulna':'খুলনা',
+  'Barishal':'বরিশাল','Barisal':'বরিশাল','Rangpur':'রংপুর',
+  'Mymensingh':'ময়মনসিংহ','Comilla':'কুমিল্লা','Cox\'s Bazar':'কক্সবাজার',
+  'Narayanganj':'নারায়ণগঞ্জ','Gazipur':'গাজীপুর','Bogura':'বগুড়া',
+  'Bogra':'বগুড়া','Jessore':'যশোর','Jashore':'যশোর',
+  'Dinajpur':'দিনাজপুর','Pabna':'পাবনা','Tangail':'টাঙ্গাইল',
+  'Noakhali':'নোয়াখালী','Feni':'ফেনী','Brahmanbaria':'ব্রাহ্মণবাড়িয়া',
+  'Chandpur':'চাঁদপুর','Kushtia':'কুষ্টিয়া','Faridpur':'ফরিদপুর',
+  'Madaripur':'মাদারীপুর','Gopalganj':'গোপালগঞ্জ','Satkhira':'সাতক্ষীরা',
+  'Bagerhat':'বাগেরহাট','Pirojpur':'পিরোজপুর','Jhalokati':'ঝালকাঠি',
+  'Patuakhali':'পটুয়াখালী','Bhola':'ভোলা','Barguna':'বরগুনা',
+  'Bangladesh':'বাংলাদেশ'
+};
+
+const WEEKDAYS_BN = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+
+/* ===================== UTILITIES ===================== */
+function toBnDigits(str) {
+  const map = {'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
+  return String(str).replace(/[0-9]/g, d => map[d]);
+}
+
+function toBnCity(name) {
+  if (!name) return '';
+  return CITY_NAMES_BN[name] || name;
+}
+
+function getCorrectNow() {
+  return new Date(Date.now() + timeOffset);
+}
+
+function getTimezoneOffsetMinutes(timezone, date) {
+  try {
+    const dtf = new Intl.DateTimeFormat('en-US', {
+      timeZone: timezone,
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit',
+      hour12: false
+    });
+    const parts = {};
+    dtf.formatToParts(date).forEach(p => { if (p.type !== 'literal') parts[p.type] = p.value; });
+    let hour = parseInt(parts.hour, 10);
+    if (hour === 24) hour = 0;
+    const asUTC = Date.UTC(
+      parseInt(parts.year, 10), parseInt(parts.month, 10) - 1, parseInt(parts.day, 10),
+      hour, parseInt(parts.minute, 10), parseInt(parts.second, 10)
+    );
+    return Math.round((asUTC - date.getTime()) / 60000);
+  } catch (e) {
+    return 360; // fallback Dhaka
+  }
+}
+
+// Returned Date-এর getHours()/getDate()/... সব target TZ অনুযায়ী
+function getNowInTimezone(timezone) {
+  const now = getCorrectNow();
+  const offsetMin = getTimezoneOffsetMinutes(timezone, now);
+  const shifted = new Date(now.getTime() + offsetMin * 60000);
+  return new Date(
+    shifted.getUTCFullYear(), shifted.getUTCMonth(), shifted.getUTCDate(),
+    shifted.getUTCHours(), shifted.getUTCMinutes(), shifted.getUTCSeconds(),
+    shifted.getUTCMilliseconds()
+  );
+}
+
+function getLocationNow() {
+  return getNowInTimezone(currentTimezone);
+}
+
+function formatClock(date) {
+  const h = date.getHours();
+  const m = date.getMinutes();
+  const s = date.getSeconds();
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 || 12;
+  return toBnDigits(String(h12).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0')) + ' ' + ampm;
+}
+
+function formatDateBn(date) {
+  return `${WEEKDAYS_BN[date.getDay()]}, ${toBnDigits(date.getDate())} ${MONTHS_BN[date.getMonth()]} ${toBnDigits(date.getFullYear())}`;
+}
+
+function haversine(lat1, lon1, lat2, lon2) {
+  const R = 6371000;
+  const f1 = lat1 * Math.PI / 180;
+  const f2 = lat2 * Math.PI / 180;
+  const df = (lat2 - lat1) * Math.PI / 180;
+  const dl = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(df/2) * Math.sin(df/2) +
+            Math.cos(f1) * Math.cos(f2) * Math.sin(dl/2) * Math.sin(dl/2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+/* ===================== TIME SYNC ===================== */
+async function fetchWithTimeout(url, timeoutMs) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
+    clearTimeout(timer);
+    return res;
+  } catch (e) {
+    clearTimeout(timer);
+    throw e;
+  }
+}
+
+async function syncTime() {
+  const endpoints = [
+    { url: 'https://worldtimeapi.org/api/timezone/Asia/Dhaka',
+      parse: d => d.unixtime ? d.unixtime * 1000 : new Date(d.datetime).getTime() },
+    { url: 'https://timeapi.io/api/Time/current/zone?timeZone=Asia/Dhaka',
+      parse: d => new Date(d.dateTime + '+06:00').getTime() }
+  ];
+  for (const ep of endpoints) {
+    try {
+      const start = Date.now();
+      const res = await fetchWithTimeout(ep.url, FETCH_TIMEOUT_MS);
+      if (!res.ok) continue;
+      const data = await res.json();
+      const serverMs = ep.parse(data);
+      if (!serverMs || isNaN(serverMs)) continue;
+      const rtt = (Date.now() - start) / 2;
+      timeOffset = (serverMs + rtt) - Date.now();
+      return;
+    } catch (e) { /* next */ }
+  }
+  timeOffset = 0;
+}
+
+/* ===================== LOCATION ===================== */
+function detectLocation() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject(new Error('Geolocation not supported'));
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      pos => resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude }),
+      err => reject(err),
+      { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 }
+    );
+  });
+}
+
+async function reverseGeocode(lat, lon) {
+  try {
+    const url = 'https://api.bigdatacloud.net/data/reverse-geocode-client' +
+                '?latitude=' + lat + '&longitude=' + lon + '&localityLanguage=en';
+    const res = await fetchWithTimeout(url, FETCH_TIMEOUT_MS);
+    if (!res.ok) throw new Error('geocode failed');
+    const d = await res.json();
+    const city = d.city || d.locality || d.principalSubdivision || d.countryName || 'অজানা';
+    return {
+      city: city,
+      country: d.countryName || '',
+      countryCode: d.countryCode || ''
+    };
+  } catch (e) {
+    return { city: 'অজানা', country: '', countryCode: '' };
+  }
+}
+
+function updateLocationBar(status, city, country) {
+  const bar  = document.getElementById('locationBar');
+  const text = document.getElementById('locationText');
+  bar.className = 'location-bar';
+
+  if (status === 'detecting') {
+    bar.classList.add('detecting');
+    text.textContent = 'অবস্থান শনাক্ত হচ্ছে...';
+  } else if (status === 'auto') {
+    const bnCity = toBnCity(city) || 'অবস্থান';
+    const suffix = country ? ', ' + toBnCity(country) : '';
+    text.textContent = bnCity + suffix;
+  } else if (status === 'error') {
+    bar.classList.add('error');
+    text.textContent = 'অবস্থান পাওয়া যায়নি — শহর নির্বাচন করুন';
+  } else if (status === 'city') {
+    text.textContent = toBnCity(city) + ' (ম্যানুয়াল)';
+  }
+}
+
+function saveLocation() {
+  if (userLocation && userLocation.lat) {
+    try { localStorage.setItem('app_location', JSON.stringify(userLocation)); } catch (e) {}
+  }
+}
+
+function loadSavedLocation() {
+  try { return JSON.parse(localStorage.getItem('app_location')); } catch (e) { return null; }
+}
+
+function startLocationWatch() {
+  if (!navigator.geolocation || locationMode !== 'auto') return;
+  try {
+    watchId = navigator.geolocation.watchPosition(
+      pos => {
+        if (locationMode !== 'auto') return;
+        const nLat = pos.coords.latitude;
+        const nLon = pos.coords.longitude;
+        if (userLocation && userLocation.lat) {
+          const dist = haversine(userLocation.lat, userLocation.lon, nLat, nLon);
+          if (dist < LOCATION_THRESHOLD_M) return; // খুব কাছেই — রিফ্রেশ দরকার নেই
+        }
+        userLocation.lat = nLat;
+        userLocation.lon = nLon;
+        loadData();
+      },
+      () => {},
+      { enableHighAccuracy: false, maximumAge: 300000, timeout: 30000 }
+    );
+  } catch (e) { /* ignore */ }
+}
+
+function stopLocationWatch() {
+  if (watchId !== null && navigator.geolocation) {
+    navigator.geolocation.clearWatch(watchId);
+    watchId = null;
+  }
+}
+
+/* ===================== CACHE ===================== */
+function getCacheKey(mode, loc, year, month) {
+  if (mode === 'auto' && loc) {
+    return 'monthly_cache_' + CACHE_VERSION + '_geo_' +
+           loc.lat.toFixed(2) + '_' + loc.lon.toFixed(2) + '_' + year + '_' + month;
+  }
+  return 'monthly_cache_' + CACHE_VERSION + '_city_' +
+         loc + '_' + year + '_' + month;
+}
+
+function cleanupOldCache() {
+  try {
+    const cutoff = Date.now() - CACHE_MAX_AGE_DAYS * 24 * 60 * 60 * 1000;
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith('monthly_cache_')) continue;
+      let meta;
+      try { meta = JSON.parse(localStorage.getItem(k)); } catch (e) { meta = null; }
+      if (meta && meta.fetchedAt && meta.fetchedAt < cutoff) {
+        localStorage.removeItem(k);
+      }
+    }
+  } catch 
