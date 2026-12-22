@@ -1,1 +1,0 @@
-# Prayer-and-Iftar-Schedule
