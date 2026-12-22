@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#06130f">
+<meta name="theme-color" content="#071711">
 <meta name="description" content="GX.Sammim Prayer Time - নামাজ, সেহরি, ইফতার ও কিবলা">
 <title>GX.Sammim | Prayer Time</title>
 
@@ -14,135 +14,361 @@
 
 <style>
 :root{
- --bg:#06130f;
- --panel:#0d2119;
- --panel2:#122b20;
- --green:#16b879;
- --gold:#e8c477;
- --text:#f4f7f2;
- --muted:#a2b3a8;
- --line:rgba(232,196,119,.22);
+ --bg:#071711;
+ --bg2:#0b2118;
+ --panel:#10291e;
+ --panel2:#163729;
+ --green:#39d69a;
+ --green-dark:#08794e;
+ --gold:#f0cf86;
+ --gold-light:#ffe6aa;
+ --text:#f4f8f3;
+ --muted:#a8bcb0;
+ --line:rgba(240,207,134,.20);
+ --shadow:0 12px 32px rgba(0,0,0,.25);
 }
 *{box-sizing:border-box}
 body{
  margin:0;
  min-height:100vh;
- background:radial-gradient(ellipse at top,#173b2b,var(--bg) 60%);
+ background:
+ radial-gradient(ellipse at 50% -10%,#28583d 0%,transparent 48%),
+ linear-gradient(160deg,#071711,#091b14 55%,#06120e);
  color:var(--text);
  font-family:"Noto Serif Bengali",serif;
 }
 button,select{font:inherit}
 button{cursor:pointer}
-.app{width:min(100%,700px);margin:auto;padding:14px 12px 35px}
-.header{text-align:center;padding:10px 0 17px}
-.mosque{font-size:48px}
-.brand{font-size:20px;font-weight:800;color:var(--gold)}
-.subtitle{font-size:11px;color:var(--muted);margin-top:4px}
-.line{height:2px;width:130px;background:var(--gold);margin:9px auto}
-.card{
- background:linear-gradient(145deg,#142c20,#0a1b14);
- border:1px solid var(--line);
- border-radius:15px;
- padding:14px;
- margin-bottom:12px;
- box-shadow:0 8px 25px #0005;
+.app{
+ width:min(100%,700px);
+ margin:auto;
+ padding:14px 12px 35px;
 }
-.controls{display:flex;gap:8px;margin-bottom:12px}
+.header{text-align:center;padding:12px 0 20px}
+.mosque{
+ font-size:49px;
+ filter:drop-shadow(0 5px 12px #0006);
+}
+.brand{
+ font-size:21px;
+ font-weight:800;
+ color:var(--gold-light);
+ letter-spacing:.2px;
+}
+.subtitle{
+ font-size:11px;
+ color:var(--muted);
+ margin-top:5px;
+}
+.line{
+ height:2px;
+ width:145px;
+ background:linear-gradient(90deg,transparent,var(--gold),transparent);
+ margin:10px auto;
+}
+.card{
+ background:linear-gradient(145deg,rgba(24,57,40,.96),rgba(10,29,20,.98));
+ border:1px solid var(--line);
+ border-radius:18px;
+ padding:15px;
+ margin-bottom:13px;
+ box-shadow:var(--shadow);
+}
+.controls{
+ display:flex;
+ gap:9px;
+ margin-bottom:13px;
+}
 select{
- flex:1;min-width:0;
- background:#10271c;color:white;
- border:1px solid var(--green);
- border-radius:10px;padding:10px;
+ flex:1;
+ min-width:0;
+ background:#102a1d;
+ color:var(--text);
+ border:1px solid #318b60;
+ border-radius:11px;
+ padding:11px;
+ outline:none;
 }
 button{
- border:1px solid var(--green);
- background:#123b29;color:white;
- border-radius:10px;padding:9px 12px;
+ border:1px solid #3d9d70;
+ background:#153c29;
+ color:white;
+ border-radius:11px;
+ padding:10px 13px;
+ transition:transform .15s,background .15s;
 }
-.primary{background:var(--green);color:#06130f;font-weight:bold}
+button:active{transform:scale(.97)}
+.primary{
+ background:linear-gradient(135deg,#49e1a2,#16a96d);
+ color:#062016;
+ border:0;
+ font-weight:800;
+}
 .clock-card{text-align:center}
 .clock{
- font-size:clamp(34px,10vw,55px);
- font-weight:800;color:var(--gold);
+ font-size:clamp(35px,10vw,56px);
+ font-weight:800;
+ color:var(--gold-light);
  font-variant-numeric:tabular-nums;
+ letter-spacing:1px;
+ text-shadow:0 3px 15px #e8c47722;
 }
 .date{font-size:13px;margin-top:5px}
-.hijri{font-size:12px;color:var(--gold);margin-top:5px}
-.updated{font-size:10px;color:var(--muted);margin-top:7px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.timebox{text-align:center}
+.hijri{font-size:12px;color:var(--gold);margin-top:6px}
+.updated{font-size:10px;color:var(--muted);margin-top:8px}
+.two{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:11px;
+}
+.timebox{
+ text-align:center;
+ background:rgba(255,255,255,.025);
+ border:1px solid #ffffff0c;
+ border-radius:13px;
+ padding:12px 5px;
+}
 .time-label{font-size:12px;color:var(--muted)}
-.time-value{font-size:clamp(21px,6vw,29px);color:var(--gold);font-weight:bold}
-.note{font-size:10px;color:var(--muted);text-align:center;margin-top:7px}
+.time-value{
+ font-size:clamp(21px,6vw,29px);
+ color:var(--gold-light);
+ font-weight:800;
+ margin-top:3px;
+}
+.note{
+ font-size:10px;
+ color:var(--muted);
+ text-align:center;
+ margin-top:9px;
+ line-height:1.8;
+}
+
+/* Premium monthly button */
+.monthly-button{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ width:min(100%,290px);
+ min-height:49px;
+ margin:15px auto 1px;
+ padding:11px 17px;
+ border:1px solid rgba(255,224,160,.75);
+ border-radius:13px;
+ color:#172317;
+ background:linear-gradient(110deg,#e9c477,#ffe9ad 48%,#d6a94e);
+ box-shadow:0 5px 18px rgba(232,196,119,.16),inset 0 1px 0 #ffffff8c;
+ font-weight:800;
+ font-size:13px;
+}
+.monthly-button .month-icon{font-size:20px}
+.monthly-button .arrow{
+ font-size:17px;
+ margin-left:auto;
+}
+.monthly-button:active{transform:scale(.97)}
+
 .next{text-align:center}
 .next-label{font-size:12px;color:var(--muted)}
-.next-name{font-size:22px;font-weight:bold;color:var(--gold);margin:5px}
-.countdown{font-size:clamp(27px,8vw,38px);font-weight:bold;color:var(--green);font-variant-numeric:tabular-nums}
-.section-title{text-align:center;color:var(--gold);font-size:15px;margin:0 0 10px}
+.next-name{
+ font-size:23px;
+ font-weight:800;
+ color:var(--gold-light);
+ margin:6px;
+}
+.countdown{
+ font-size:clamp(28px,8vw,39px);
+ font-weight:800;
+ color:var(--green);
+ font-variant-numeric:tabular-nums;
+ letter-spacing:1px;
+}
+.section-title{
+ text-align:center;
+ color:var(--gold);
+ font-size:15px;
+ margin:0 0 12px;
+}
 .prayer-row{
- display:flex;justify-content:space-between;
- padding:11px 7px;border-bottom:1px solid #ffffff14;
- cursor:pointer;font-size:14px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:12px 9px;
+ border-bottom:1px solid #ffffff12;
+ cursor:pointer;
+ font-size:14px;
+ border-radius:7px;
+ transition:background .2s,color .2s;
 }
 .prayer-row:last-child{border:0}
-.prayer-row.active{color:var(--gold)}
-.prayer-row .time{font-weight:bold}
+.prayer-row.active{
+ color:var(--gold-light);
+ background:rgba(232,196,119,.07);
+}
+.prayer-row .time{font-weight:800}
 .rakat{
- display:none;background:#183426;
- border-radius:8px;padding:10px;margin:4px 0;
- text-align:center;font-size:12px;color:#e4eadd;
+ display:none;
+ background:linear-gradient(120deg,#1a4831,#123323);
+ border:1px solid #ffffff12;
+ border-radius:9px;
+ padding:11px;
+ margin:5px 0;
+ text-align:center;
+ font-size:12px;
+ color:#eaf5e9;
+ line-height:1.8;
 }
 .rakat.open{display:block}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.action{padding:12px 7px;background:var(--panel2)}
-.action b{display:block;color:var(--gold);font-size:12px}
-.action span{font-size:10px;color:var(--muted)}
+.actions{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:9px;
+}
+.action{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ text-align:left;
+ width:100%;
+ padding:14px;
+ background:linear-gradient(110deg,#183d2b,#10291e);
+ border:1px solid #ffffff15;
+}
+.action b{
+ display:block;
+ color:var(--gold-light);
+ font-size:13px;
+}
+.action span{
+ font-size:10px;
+ color:var(--muted);
+}
 .banner{
- display:none;background:#49231e;color:#ffd6cc;
- border:1px solid #a34d3c;border-radius:9px;
- padding:10px;font-size:11px;margin-bottom:10px;
+ display:none;
+ background:#49231e;
+ color:#ffd6cc;
+ border:1px solid #a34d3c;
+ border-radius:10px;
+ padding:11px;
+ font-size:11px;
+ margin-bottom:11px;
+ line-height:1.7;
 }
 .banner.show{display:block}
 .modal{
- display:none;position:fixed;inset:0;z-index:10;
- background:#000c;padding:15px;
- align-items:center;justify-content:center;
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:10;
+ background:rgba(0,0,0,.78);
+ padding:15px;
+ align-items:center;
+ justify-content:center;
+ backdrop-filter:blur(5px);
 }
 .modal.show{display:flex}
 .modal-box{
- width:min(100%,500px);max-height:85vh;overflow:auto;
- background:#0d2119;border:1px solid var(--gold);
- border-radius:15px;padding:15px;
+ width:min(100%,500px);
+ max-height:85vh;
+ overflow:auto;
+ background:linear-gradient(145deg,#163627,#091b13);
+ border:1px solid var(--gold);
+ border-radius:18px;
+ padding:16px;
+ box-shadow:0 20px 60px #0009;
 }
-.modal-head{display:flex;justify-content:space-between;align-items:center}
-.modal-head h3{color:var(--gold);font-size:15px}
-.close{font-size:24px;border:0;background:none}
+.modal-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+.modal-head h3{
+ color:var(--gold-light);
+ font-size:15px;
+}
+.close{
+ font-size:25px;
+ border:0;
+ background:none;
+ padding:3px 9px;
+}
 .month-row{
- display:grid;grid-template-columns:.7fr 1fr 1fr;
- gap:4px;text-align:center;padding:8px 2px;
- border-bottom:1px solid #ffffff14;font-size:11px;
+ display:grid;
+ grid-template-columns:.7fr 1fr 1fr;
+ gap:4px;
+ text-align:center;
+ padding:10px 3px;
+ border-bottom:1px solid #ffffff12;
+ font-size:11px;
 }
-.month-row.head{color:var(--gold);font-weight:bold}
-.month-row.today{background:#1b4932;border-radius:6px}
-.info{font-size:11px;color:var(--muted);line-height:1.8}
+.month-row.head{
+ color:var(--gold-light);
+ font-weight:800;
+ background:#ffffff08;
+ border-radius:8px;
+}
+.month-row.today{
+ background:#20563a;
+ border-radius:8px;
+ color:#fff1c9;
+ font-weight:800;
+}
+.info{
+ font-size:11px;
+ color:var(--muted);
+ line-height:1.8;
+}
 .compass{
- width:170px;height:170px;border:2px solid var(--green);
- border-radius:50%;margin:18px auto;position:relative;
- background:radial-gradient(circle,#1a3c2b,#07150e);
+ width:180px;
+ height:180px;
+ border:2px solid var(--green);
+ border-radius:50%;
+ margin:18px auto;
+ position:relative;
+ background:radial-gradient(circle,#1a4931,#07150e);
+ box-shadow:0 0 25px #16b87922;
 }
-.compass:before{content:"উত্তর";position:absolute;top:5px;left:calc(50% - 17px);color:var(--gold);font-size:11px}
+.compass:before{
+ content:"উত্তর";
+ position:absolute;
+ top:5px;
+ left:calc(50% - 17px);
+ color:var(--gold);
+ font-size:11px;
+}
 .needle{
- position:absolute;top:25px;left:calc(50% - 2px);
- width:4px;height:60px;background:var(--gold);
- transform-origin:50% 60px;
+ position:absolute;
+ top:25px;
+ left:calc(50% - 2px);
+ width:4px;
+ height:65px;
+ background:linear-gradient(to top,#e8c477,#fff0b8);
+ transform-origin:50% 65px;
+ border-radius:5px;
 }
-.center-dot{position:absolute;top:calc(50% - 5px);left:calc(50% - 5px);width:10px;height:10px;background:white;border-radius:50%}
-.counter{text-align:center;font-size:45px;color:var(--gold);font-weight:bold}
-.counter-buttons{display:flex;justify-content:center;gap:10px}
-.footer{text-align:center;font-size:10px;color:var(--muted);padding:10px}
+.center-dot{
+ position:absolute;
+ top:calc(50% - 5px);
+ left:calc(50% - 5px);
+ width:10px;
+ height:10px;
+ background:white;
+ border-radius:50%;
+ box-shadow:0 0 8px #fff;
+}
+.footer{
+ text-align:center;
+ font-size:10px;
+ color:var(--muted);
+ padding:12px;
+ line-height:1.8;
+}
 @media(max-width:360px){
  .app{padding:10px 8px}
- .card{padding:11px}
+ .card{padding:12px}
+ .brand{font-size:18px}
+ .month-row{font-size:10px}
 }
 </style>
 </head>
@@ -158,7 +384,7 @@ button{
 </header>
 
 <div class="controls">
- <select id="city">
+ <select id="city" aria-label="শহর নির্বাচন">
   <option value="Dhaka">ঢাকা</option>
   <option value="Sylhet">সিলেট</option>
   <option value="Chittagong">চট্টগ্রাম</option>
@@ -168,7 +394,7 @@ button{
  <button class="primary" id="refresh">আপডেট</button>
 </div>
 
-<div id="banner" class="banner"></div>
+<div id="banner" class="banner" role="status"></div>
 
 <section class="card clock-card">
  <div class="clock" id="clock">--:--:--</div>
@@ -188,8 +414,15 @@ button{
    <div class="time-value" id="iftar">--:--</div>
   </div>
  </div>
- <div class="note">সেহরির সময় ফজরের ৩ মিনিট আগে দেখানো হয়। স্থানীয় কর্তৃপক্ষের সময় যাচাই করুন।</div>
- <button id="monthlyBtn" style="display:block;margin:12px auto 0">মাসিক সেহরি ও ইফতার</button>
+ <div class="note">
+  সেহরির সময় ফজরের ৩ মিনিট আগে দেখানো হয়। স্থানীয় কর্তৃপক্ষের সময় যাচাই করুন।
+ </div>
+
+ <button class="monthly-button" id="monthlyBtn">
+  <span class="month-icon">🗓️</span>
+  <span>মাসিক সেহরি ও ইফতার</span>
+  <span class="arrow">›</span>
+ </button>
 </section>
 
 <section class="card next">
@@ -202,15 +435,19 @@ button{
 <section class="card">
  <h2 class="section-title">পাঁচ ওয়াক্ত নামাজের সময়</h2>
  <div id="prayerList"></div>
- <div class="note">নামাজের সময়ে চাপ দিলে রাকাতের বিবরণ দেখা যাবে।</div>
+ <div class="note">নামাজের সময়ে চাপ দিলে রাকাতের বিবরণ দেখা যাবে। আবার চাপ দিলে বন্ধ হবে।</div>
 </section>
 
 <section class="card">
  <h2 class="section-title">আরও সুবিধা</h2>
  <div class="actions">
-  <button class="action" id="qiblaBtn"><b>🧭 কিবলার দিক</b><span>মক্কার দিক ও কোণ</span></button>
-  <button class="action" id="tasbihBtn"><b>📿 ডিজিটাল তাসবিহ</b><span>তাসবিহ গণনা</span></button>
-  <button class="action" id="methodBtn"><b>⚙️ তথ্যের উৎস</b><span>সময় গণনার পদ্ধতি</span></button>
+  <button class="action" id="qiblaBtn">
+   <div>
+    <b>🧭 কিবলার দিক</b>
+    <span>মক্কার দিক ও কোণ</span>
+   </div>
+   <span>›</span>
+  </button>
  </div>
 </section>
 
@@ -220,23 +457,29 @@ button{
 </footer>
 </main>
 
+<!-- Monthly modal -->
 <div class="modal" id="monthlyModal">
  <div class="modal-box">
   <div class="modal-head">
-   <h3>মাসিক সেহরি ও ইফতার</h3>
-   <button class="close" data-close="monthlyModal">×</button>
+   <h3>🗓️ মাসিক সেহরি ও ইফতার</h3>
+   <button class="close" data-close="monthlyModal" aria-label="বন্ধ">×</button>
   </div>
-  <div class="month-row head"><span>তারিখ</span><span>সেহরি শেষ</span><span>ইফতার</span></div>
+  <div class="month-row head">
+   <span>তারিখ</span>
+   <span>সেহরি শেষ</span>
+   <span>ইফতার</span>
+  </div>
   <div id="monthlyList"></div>
-  <p class="info">সেহরির সময় ফজরের ৩ মিনিট আগে দেখানো হয়।</p>
+  <p class="info">সেহরির সময় ফজরের ৩ মিনিট আগে দেখানো হয়। স্থানীয় সময়সূচির সঙ্গে যাচাই করুন।</p>
  </div>
 </div>
 
+<!-- Qibla modal -->
 <div class="modal" id="qiblaModal">
  <div class="modal-box">
   <div class="modal-head">
-   <h3>কিবলার দিক</h3>
-   <button class="close" data-close="qiblaModal">×</button>
+   <h3>🧭 কিবলার দিক</h3>
+   <button class="close" data-close="qiblaModal" aria-label="বন্ধ">×</button>
   </div>
   <div class="compass">
    <div class="needle" id="needle"></div>
@@ -244,34 +487,7 @@ button{
   </div>
   <div class="next-name" id="degree" style="text-align:center">--°</div>
   <p class="info" id="qiblaInfo"></p>
-  <p class="info">কম্পাসটি উত্তর দিককে ০° ধরে কোণ দেখায়। ফোনের কম্পাস সেন্সরের সঙ্গে যুক্ত নয়।</p>
- </div>
-</div>
-
-<div class="modal" id="tasbihModal">
- <div class="modal-box">
-  <div class="modal-head">
-   <h3>ডিজিটাল তাসবিহ</h3>
-   <button class="close" data-close="tasbihModal">×</button>
-  </div>
-  <div class="counter" id="counter">০</div>
-  <div class="counter-buttons">
-   <button class="primary" id="countBtn">গণনা +১</button>
-   <button id="resetBtn">রিসেট</button>
-  </div>
-  <p class="info">গণনা এই ব্রাউজারে সংরক্ষিত থাকবে।</p>
- </div>
-</div>
-
-<div class="modal" id="methodModal">
- <div class="modal-box">
-  <div class="modal-head">
-   <h3>সময় গণনা ও তথ্য</h3>
-   <button class="close" data-close="methodModal">×</button>
-  </div>
-  <p class="info">সময় AlAdhan API থেকে সংগ্রহ করা হয়। গণনা পদ্ধতি Karachi (Method 1), আসরের হিসাব Hanafi (School 1)।</p>
-  <p class="info">গণনাভিত্তিক সময় স্থানীয় ইসলামিক ফাউন্ডেশন বা মসজিদের সময়ের সঙ্গে কিছুটা ভিন্ন হতে পারে। সেহরির সময় ফজরের ৩ মিনিট আগে দেখানো একটি সতর্কতামূলক ব্যবধান, সরকারি সময় নয়।</p>
-  <p class="info">ইন্টারনেট না থাকলে আগে সংরক্ষিত সময়সূচি দেখানো হবে।</p>
+  <p class="info">এখানে নির্বাচিত শহরের উত্তর দিক থেকে কিবলার কোণ দেখানো হয়। এটি ফোনের কম্পাস সেন্সরের সঙ্গে যুক্ত নয়।</p>
  </div>
 </div>
 
@@ -282,7 +498,7 @@ const API="https://api.aladhan.com/v1";
 const METHOD=1;
 const SCHOOL=1;
 const BUFFER=3;
-const CACHE="gx_prayer_v3_";
+const CACHE="gx_prayer_v4_";
 
 const cities={
  Dhaka:{lat:23.8103,lon:90.4125},
@@ -293,8 +509,11 @@ const cities={
 };
 
 const names={
- Fajr:"ফজর",Dhuhr:"যোহর",Asr:"আসর",
- Maghrib:"মাগরিব",Isha:"এশা"
+ Fajr:"ফজর",
+ Dhuhr:"যোহর",
+ Asr:"আসর",
+ Maghrib:"মাগরিব",
+ Isha:"এশা"
 };
 
 const rakats={
@@ -306,166 +525,292 @@ const rakats={
 };
 
 const bnDigits="০১২৩৪৫৬৭৮৯";
-const weekdays=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
-const months=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+
+const weekdays=[
+ "রবিবার","সোমবার","মঙ্গলবার","বুধবার",
+ "বৃহস্পতিবার","শুক্রবার","শনিবার"
+];
+
+const months=[
+ "জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল",
+ "মে","জুন","জুলাই","আগস্ট",
+ "সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"
+];
 
 const $=id=>document.getElementById(id);
+
 let city=$("city").value;
 let monthData=[];
 let timezone="Asia/Dhaka";
-let tasbih=Number(localStorage.getItem("gx_tasbih")||0);
 let requestId=0;
 
-function bn(v){
- return String(v).replace(/[0-9]/g,d=>bnDigits[Number(d)]);
+function bn(value){
+ return String(value).replace(/[0-9]/g,d=>bnDigits[Number(d)]);
 }
+
 function showError(message){
  $("banner").textContent=message;
  $("banner").classList.add("show");
 }
+
 function clearError(){
  $("banner").classList.remove("show");
 }
+
 function getParts(date=new Date()){
- const f=new Intl.DateTimeFormat("en-GB",{
-  timeZone:timezone,year:"numeric",month:"2-digit",
-  day:"2-digit",hour:"2-digit",minute:"2-digit",
-  second:"2-digit",hourCycle:"h23"
+ const formatter=new Intl.DateTimeFormat("en-GB",{
+  timeZone:timezone,
+  year:"numeric",
+  month:"2-digit",
+  day:"2-digit",
+  hour:"2-digit",
+  minute:"2-digit",
+  second:"2-digit",
+  hourCycle:"h23"
  });
- const o={};
- f.formatToParts(date).forEach(p=>{
-  if(p.type!=="literal")o[p.type]=p.value;
+
+ const parts={};
+
+ formatter.formatToParts(date).forEach(part=>{
+  if(part.type!=="literal")parts[part.type]=part.value;
  });
+
  return {
-  year:+o.year,month:+o.month,day:+o.day,
-  hour:+o.hour,minute:+o.minute,second:+o.second
+  year:+parts.year,
+  month:+parts.month,
+  day:+parts.day,
+  hour:+parts.hour,
+  minute:+parts.minute,
+  second:+parts.second
  };
 }
-function dateKey(y,m,d){
- return y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
-}
+
 function zonedEpoch(y,m,d,h,min){
  const target=Date.UTC(y,m-1,d,h,min,0);
  let guess=target;
+
  for(let i=0;i<3;i++){
   const p=getParts(new Date(guess));
-  const represented=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second);
+
+  const represented=Date.UTC(
+   p.year,p.month-1,p.day,
+   p.hour,p.minute,p.second
+  );
+
   guess+=target-represented;
  }
+
  return guess;
 }
+
 function parseTime(value){
  const match=String(value||"").match(/(\d{1,2}):(\d{2})/);
  if(!match)return null;
- return {h:+match[1],m:+match[2]};
+
+ const h=Number(match[1]);
+ const m=Number(match[2]);
+
+ if(h>23||m>59)return null;
+
+ return {h,m};
 }
+
 function timeText(value){
  const p=parseTime(value);
  if(!p)return "--:--";
+
  const h=p.h%12||12;
- return bn(String(h).padStart(2,"0")+":"+String(p.m).padStart(2,"0"))+(p.h>=12?" PM":" AM");
+
+ return bn(
+  String(h).padStart(2,"0")+":"+
+  String(p.m).padStart(2,"0")
+ )+(p.h>=12?" PM":" AM");
 }
+
 function subtractMinutes(value,minutes){
  const p=parseTime(value);
  if(!p)return "--:--";
+
  const total=(p.h*60+p.m-minutes+1440)%1440;
- return timeText(String(Math.floor(total/60)).padStart(2,"0")+":"+String(total%60).padStart(2,"0"));
+
+ return timeText(
+  String(Math.floor(total/60)).padStart(2,"0")+":"+
+  String(total%60).padStart(2,"0")
+ );
 }
+
 function cacheKey(y,m){
  return CACHE+city+"_"+y+"_"+m;
 }
+
 async function fetchJson(url){
  const controller=new AbortController();
  const timer=setTimeout(()=>controller.abort(),12000);
+
  try{
-  const response=await fetch(url,{signal:controller.signal,cache:"no-store"});
+  const response=await fetch(url,{
+   signal:controller.signal,
+   cache:"no-store"
+  });
+
   if(!response.ok)throw new Error("HTTP "+response.status);
+
   const json=await response.json();
-  if(json.code!==200||!json.data)throw new Error("Invalid API data");
+
+  if(json.code!==200||!Array.isArray(json.data)){
+   throw new Error("Invalid API data");
+  }
+
   return json.data;
+
  }finally{
   clearTimeout(timer);
  }
 }
+
 async function getMonth(y,m,id){
  const key=cacheKey(y,m);
  const c=cities[city];
+
  const urls=[
   `${API}/calendarByCity?city=${encodeURIComponent(city)}&country=Bangladesh&method=${METHOD}&school=${SCHOOL}&month=${m}&year=${y}`,
   `${API}/calendar/${y}/${m}?latitude=${c.lat}&longitude=${c.lon}&method=${METHOD}&school=${SCHOOL}`
  ];
+
  let error;
+
  for(const url of urls){
   try{
    const data=await fetchJson(url);
+
    if(id!==requestId)return null;
+
+   if(!data.length)throw new Error("Empty calendar");
+
    const result={
     data,
     timezone:data[0]?.meta?.timezone||"Asia/Dhaka",
     savedAt:Date.now()
    };
-   try{localStorage.setItem(key,JSON.stringify(result));}catch(e){}
+
+   try{
+    localStorage.setItem(key,JSON.stringify(result));
+   }catch(e){}
+
    return result;
-  }catch(e){error=e;}
+
+  }catch(e){
+   error=e;
+  }
  }
+
  try{
   const cached=JSON.parse(localStorage.getItem(key)||"null");
+
   if(cached?.data?.length){
-   showError("API সংযোগ পাওয়া যায়নি। সংরক্ষিত সময়সূচি দেখানো হচ্ছে।");
+   showError("ইন্টারনেট সংযোগ পাওয়া যায়নি। আগে সংরক্ষিত সময়সূচি দেখানো হচ্ছে।");
    return cached;
   }
  }catch(e){}
+
  throw error||new Error("No data");
 }
+
 function convertDay(item){
  const g=item.date.gregorian;
+
  return {
-  year:+g.year,month:+g.month.number,day:+g.day,
-  timings:item.timings,hijri:item.date.hijri
+  year:+g.year,
+  month:+g.month.number,
+  day:+g.day,
+  timings:item.timings,
+  hijri:item.date.hijri
  };
 }
+
 async function loadMonth(){
  const id=++requestId;
+
  clearError();
+
  $("updated").textContent="সময়সূচি আপডেট হচ্ছে...";
  $("nextPrayer").textContent="লোড হচ্ছে...";
+ $("countdown").textContent="--:--:--";
+
  try{
   const p=getParts();
+
   const current=await getMonth(p.year,p.month,id);
+
   if(!current||id!==requestId)return;
+
   timezone=current.timezone||"Asia/Dhaka";
+
   let all=current.data.map(convertDay);
 
-  // পরের মাসের তথ্যও আনা হয়, যাতে মাসের শেষ দিনে
-  // এশার পর পরের দিনের ফজরের কাউন্টডাউন ঠিক থাকে।
+  // পরবর্তী মাসের তথ্য রাখা হয়, যাতে মাসের শেষ দিনেও
+  // পরবর্তী দিনের ফজরের কাউন্টডাউন পাওয়া যায়।
   const nextDate=new Date(Date.UTC(p.year,p.month,1));
-  const next=await getMonth(nextDate.getUTCFullYear(),nextDate.getUTCMonth()+1,id);
+
+  const next=await getMonth(
+   nextDate.getUTCFullYear(),
+   nextDate.getUTCMonth()+1,
+   id
+  );
+
   if(id!==requestId)return;
-  if(next)all=all.concat(next.data.map(convertDay));
+
+  if(next){
+   all=all.concat(next.data.map(convertDay));
+  }
 
   monthData=all;
-  $("updated").textContent="সর্বশেষ আপডেট: "+new Date().toLocaleString("bn-BD");
+
+  $("updated").textContent=
+   "সর্বশেষ আপডেট: "+
+   new Date().toLocaleTimeString("bn-BD",{
+    hour:"2-digit",
+    minute:"2-digit"
+   });
+
   renderDay();
   renderMonthly();
+
  }catch(error){
+  if(id!==requestId)return;
+
   showError("নামাজের সময় আনা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার আপডেট করুন।");
+
   $("updated").textContent="সময়সূচি লোড ব্যর্থ";
   $("nextPrayer").textContent="তথ্য পাওয়া যায়নি";
   $("countdown").textContent="--:--:--";
  }
 }
+
 function todayData(){
  const p=getParts();
- return monthData.find(d=>d.year===p.year&&d.month===p.month&&d.day===p.day);
+
+ return monthData.find(d=>
+  d.year===p.year&&
+  d.month===p.month&&
+  d.day===p.day
+ );
 }
+
 function prayerEpoch(day,key){
  const p=parseTime(day?.timings?.[key]);
+
  if(!p)return null;
- return zonedEpoch(day.year,day.month,day.day,p.h,p.m);
+
+ return zonedEpoch(
+  day.year,day.month,day.day,p.h,p.m
+ );
 }
+
 function renderClock(){
  const p=getParts();
  const h=p.hour%12||12;
+
  $("clock").textContent=bn(
   String(h).padStart(2,"0")+":"+
   String(p.minute).padStart(2,"0")+":"+
@@ -473,195 +818,333 @@ function renderClock(){
  )+(p.hour>=12?" PM":" AM");
 
  const d=new Date(Date.UTC(p.year,p.month-1,p.day));
- $("date").textContent=weekdays[d.getUTCDay()]+", "+
-  bn(p.day)+" "+months[p.month-1]+" "+bn(p.year);
+
+ $("date").textContent=
+  weekdays[d.getUTCDay()]+", "+
+  bn(p.day)+" "+
+  months[p.month-1]+" "+
+  bn(p.year);
 }
+
 function hijriText(h){
  if(!h)return "হিজরি তারিখ পাওয়া যায়নি";
- const names={
-  Muharram:"মুহাররম",Safar:"সফর",
+
+ const hijriNames={
+  Muharram:"মুহাররম",
+  Safar:"সফর",
   "Rabi al-Awwal":"রবিউল আউয়াল",
   "Rabi al-Thani":"রবিউস সানি",
   "Jumada al-Awwal":"জমাদিউল আউয়াল",
   "Jumada al-Thani":"জমাদিউস সানি",
-  Rajab:"রজব",Shaban:"শাবান",Ramadan:"রমজান",
-  Shawwal:"শাওয়াল","Dhu al-Qidah":"জিলকদ",
+  Rajab:"রজব",
+  Shaban:"শাবান",
+  Ramadan:"রমজান",
+  Shawwal:"শাওয়াল",
+  "Dhu al-Qidah":"জিলকদ",
   "Dhu al-Hijjah":"জিলহজ"
  };
- return bn(h.day)+" "+(names[h.month.en]||h.month.en)+" "+bn(h.year)+" হিজরি";
+
+ return bn(h.day)+" "+
+  (hijriNames[h.month.en]||h.month.en)+" "+
+  bn(h.year)+" হিজরি";
 }
+
 function renderPrayerList(day){
  const wrap=$("prayerList");
+
  wrap.innerHTML="";
+
  Object.keys(names).forEach(key=>{
   const row=document.createElement("div");
+
   row.className="prayer-row";
   row.dataset.key=key;
+  row.setAttribute("role","button");
+  row.setAttribute("tabindex","0");
+  row.setAttribute("aria-expanded","false");
+
   const name=document.createElement("span");
   name.textContent=names[key];
+
   const time=document.createElement("span");
   time.className="time";
   time.textContent=timeText(day.timings[key]);
+
   row.append(name,time);
 
-  row.addEventListener("click",()=>{
+  function toggleRakat(){
    const already=row.nextElementSibling;
+   const isOpen=already?.classList.contains("rakat");
+
    wrap.querySelectorAll(".rakat").forEach(x=>x.remove());
-   wrap.querySelectorAll(".prayer-row").forEach(x=>x.classList.remove("active"));
-   if(already&&already.classList.contains("rakat"))return;
+
+   wrap.querySelectorAll(".prayer-row").forEach(x=>{
+    x.classList.remove("active");
+    x.setAttribute("aria-expanded","false");
+   });
+
+   if(isOpen)return;
+
    row.classList.add("active");
+   row.setAttribute("aria-expanded","true");
+
    const detail=document.createElement("div");
+
    detail.className="rakat open";
    detail.textContent=rakats[key];
+
    row.after(detail);
+  }
+
+  row.addEventListener("click",toggleRakat);
+
+  row.addEventListener("keydown",e=>{
+   if(e.key==="Enter"||e.key===" "){
+    e.preventDefault();
+    toggleRakat();
+   }
   });
+
   wrap.append(row);
  });
 }
+
 function renderDay(){
  const day=todayData();
+
  if(!day){
   showError("আজকের তারিখের সময়সূচি পাওয়া যায়নি।");
   return;
  }
+
  $("hijri").textContent=hijriText(day.hijri);
- $("sehri").textContent=subtractMinutes(day.timings.Fajr,BUFFER);
- $("iftar").textContent=timeText(day.timings.Maghrib);
+
+ $("sehri").textContent=
+  subtractMinutes(day.timings.Fajr,BUFFER);
+
+ $("iftar").textContent=
+  timeText(day.timings.Maghrib);
+
  renderPrayerList(day);
  updateNext();
 }
+
 function updateNext(){
  const now=Date.now();
  const today=todayData();
+
  if(!today){
   $("nextPrayer").textContent="সময়সূচি নেই";
   $("countdown").textContent="--:--:--";
   return;
  }
+
  let next=null;
+
  for(const key of Object.keys(names)){
   const epoch=prayerEpoch(today,key);
+
   if(epoch!==null&&epoch>now){
    next={key,epoch};
    break;
   }
  }
+
  if(!next){
   const p=getParts();
-  const tomorrow=new Date(Date.UTC(p.year,p.month-1,p.day+1));
+
+  const tomorrow=new Date(
+   Date.UTC(p.year,p.month-1,p.day+1)
+  );
+
   const y=tomorrow.getUTCFullYear();
   const m=tomorrow.getUTCMonth()+1;
   const d=tomorrow.getUTCDate();
-  const nextDay=monthData.find(x=>x.year===y&&x.month===m&&x.day===d);
+
+  const nextDay=monthData.find(x=>
+   x.year===y&&x.month===m&&x.day===d
+  );
+
   if(nextDay){
    const epoch=prayerEpoch(nextDay,"Fajr");
-   if(epoch)next={key:"Fajr",epoch};
+
+   if(epoch!==null){
+    next={key:"Fajr",epoch};
+   }
   }
  }
+
  if(!next){
   $("nextPrayer").textContent="সময় পাওয়া যায়নি";
   $("countdown").textContent="--:--:--";
   return;
  }
- const seconds=Math.max(0,Math.floor((next.epoch-now)/1000));
+
+ const seconds=Math.max(
+  0,
+  Math.floor((next.epoch-now)/1000)
+ );
+
  const hh=Math.floor(seconds/3600);
  const mm=Math.floor((seconds%3600)/60);
  const ss=seconds%60;
+
  $("nextPrayer").textContent=names[next.key];
+
  $("countdown").textContent=bn(
   String(hh).padStart(2,"0")+":"+
   String(mm).padStart(2,"0")+":"+
   String(ss).padStart(2,"0")
  );
 }
+
 function renderMonthly(){
  const wrap=$("monthlyList");
+
  wrap.innerHTML="";
+
  const p=getParts();
- monthData.filter(d=>d.year===p.year&&d.month===p.month)
- .sort((a,b)=>a.day-b.day).forEach(day=>{
+
+ const days=monthData
+  .filter(d=>d.year===p.year&&d.month===p.month)
+  .sort((a,b)=>a.day-b.day);
+
+ days.forEach(day=>{
   const row=document.createElement("div");
+
   row.className="month-row";
-  if(day.day===p.day)row.classList.add("today");
-  [
+
+  if(day.day===p.day){
+   row.classList.add("today");
+  }
+
+  const values=[
    bn(day.day),
    subtractMinutes(day.timings.Fajr,BUFFER),
    timeText(day.timings.Maghrib)
-  ].forEach(value=>{
+  ];
+
+  values.forEach(value=>{
    const span=document.createElement("span");
    span.textContent=value;
    row.append(span);
   });
+
   wrap.append(row);
  });
+
+ if(!days.length){
+  const empty=document.createElement("p");
+  empty.className="info";
+  empty.textContent="মাসিক সময়সূচি পাওয়া যায়নি।";
+  wrap.append(empty);
+ }
 }
+
 function qiblaBearing(lat,lon){
  const kaabaLat=21.422487;
  const kaabaLon=39.826206;
+
  const r=Math.PI/180;
- const a=lat*r,b=kaabaLat*r,dl=(kaabaLon-lon)*r;
+
+ const a=lat*r;
+ const b=kaabaLat*r;
+ const dl=(kaabaLon-lon)*r;
+
  const y=Math.sin(dl);
- const x=Math.cos(a)*Math.tan(b)-Math.sin(a)*Math.cos(dl);
+
+ const x=
+  Math.cos(a)*Math.tan(b)-
+  Math.sin(a)*Math.cos(dl);
+
  return (Math.atan2(y,x)/r+360)%360;
 }
-function openModal(id){$(id).classList.add("show");}
-function closeModal(id){$(id).classList.remove("show");}
 
-function renderTasbih(){
- $("counter").textContent=bn(tasbih);
- try{localStorage.setItem("gx_tasbih",String(tasbih));}catch(e){}
+function openModal(id){
+ $(id).classList.add("show");
 }
 
+function closeModal(id){
+ $(id).classList.remove("show");
+}
+
+// City selection
 $("city").addEventListener("change",e=>{
  city=e.target.value;
- try{localStorage.setItem("gx_city",city);}catch(e){}
+
+ try{
+  localStorage.setItem("gx_city",city);
+ }catch(error){}
+
+ monthData=[];
  loadMonth();
 });
-$("refresh").addEventListener("click",loadMonth);
+
+// Manual refresh
+$("refresh").addEventListener("click",()=>{
+ loadMonth();
+});
+
+// Monthly schedule
 $("monthlyBtn").addEventListener("click",()=>{
  renderMonthly();
  openModal("monthlyModal");
 });
+
+// Qibla
 $("qiblaBtn").addEventListener("click",()=>{
  const c=cities[city];
+
  const degree=qiblaBearing(c.lat,c.lon);
- $("degree").textContent=bn(degree.toFixed(1))+"° উত্তর থেকে";
- $("needle").style.transform="rotate("+degree+"deg)";
- $("qiblaInfo").textContent="নির্বাচিত শহর: "+$("city").selectedOptions[0].textContent;
+
+ $("degree").textContent=
+  bn(degree.toFixed(1))+"° উত্তর থেকে";
+
+ $("needle").style.transform=
+  "rotate("+degree+"deg)";
+
+ $("qiblaInfo").textContent=
+  "নির্বাচিত শহর: "+
+  $("city").selectedOptions[0].textContent;
+
  openModal("qiblaModal");
 });
-$("tasbihBtn").addEventListener("click",()=>{
- renderTasbih();
- openModal("tasbihModal");
-});
-$("countBtn").addEventListener("click",()=>{
- tasbih++;
- renderTasbih();
-});
-$("resetBtn").addEventListener("click",()=>{
- tasbih=0;
- renderTasbih();
-});
-$("methodBtn").addEventListener("click",()=>openModal("methodModal"));
 
+// Modal close buttons
 document.querySelectorAll("[data-close]").forEach(button=>{
- button.addEventListener("click",()=>closeModal(button.dataset.close));
-});
-document.querySelectorAll(".modal").forEach(modal=>{
- modal.addEventListener("click",e=>{
-  if(e.target===modal)closeModal(modal.id);
+ button.addEventListener("click",()=>{
+  closeModal(button.dataset.close);
  });
 });
+
+// Close when clicking outside
+document.querySelectorAll(".modal").forEach(modal=>{
+ modal.addEventListener("click",e=>{
+  if(e.target===modal){
+   closeModal(modal.id);
+  }
+ });
+});
+
+// Escape key
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){
-  document.querySelectorAll(".modal.show").forEach(m=>closeModal(m.id));
+  document.querySelectorAll(".modal.show").forEach(modal=>{
+   closeModal(modal.id);
+  });
  }
 });
 
-window.addEventListener("online",loadMonth);
-window.addEventListener("offline",()=>{
- showError("ইন্টারনেট সংযোগ নেই। সংরক্ষিত সময় থাকলে সেটি দেখানো হবে।");
+// Internet connection
+window.addEventListener("online",()=>{
+ loadMonth();
 });
+
+window.addEventListener("offline",()=>{
+ showError("ইন্টারনেট সংযোগ নেই। আগে সংরক্ষিত সময় থাকলে সেটি দেখানো হবে।");
+});
+
+// Return to browser tab
 document.addEventListener("visibilitychange",()=>{
  if(!document.hidden){
   renderClock();
@@ -669,21 +1152,27 @@ document.addEventListener("visibilitychange",()=>{
  }
 });
 
+// Live clock
 setInterval(renderClock,1000);
+
+// Prayer countdown
 setInterval(updateNext,1000);
 
+// Initialize
 (function init(){
  try{
   const saved=localStorage.getItem("gx_city");
+
   if(saved&&cities[saved]){
    city=saved;
    $("city").value=saved;
   }
- }catch(e){}
+ }catch(error){}
+
  renderClock();
- renderTasbih();
  loadMonth();
 })();
 </script>
+
 </body>
 </html>
